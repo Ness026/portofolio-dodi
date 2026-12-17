@@ -386,6 +386,46 @@ function buildDraftText(
     .join('\n');
 }
 
+function initContactBrandIcons(): void {
+  const brandIcons: ReadonlyArray<{ match: string; svg: string }> = [
+    {
+      match: 'mailto:',
+      svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+    },
+    {
+      match: 'wa.me',
+      svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42Z"/></svg>`,
+    },
+    {
+      match: 'linkedin.com',
+      svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>`,
+    },
+    {
+      match: 'github.com',
+      svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>`,
+    },
+    {
+      match: 'tiktok.com',
+      svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg>`,
+    },
+  ];
+
+  document.querySelectorAll<HTMLElement>('.contact-card').forEach((card) => {
+    const linkEl =
+      card instanceof HTMLAnchorElement && card.hasAttribute('href')
+        ? card
+        : card.querySelector<HTMLAnchorElement>('a[href]');
+    const iconWrap = card.querySelector<HTMLElement>('.contact-icon-wrap');
+    if (!linkEl || !iconWrap) return;
+
+    const href = (linkEl.getAttribute('href') ?? '').toLowerCase();
+    const matched = brandIcons.find((item) => href.includes(item.match));
+    if (matched) {
+      iconWrap.innerHTML = matched.svg;
+    }
+  });
+}
+
 function initContactForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const submitBtn = document.querySelector<HTMLButtonElement>('[data-draft-submit]');
@@ -558,7 +598,12 @@ function initContactForm(): void {
 
         const response = await fetch(targetUrl, requestInit);
         const rawText = await response.text();
-        let data: { success?: boolean | string; message?: string; error?: string } = {};
+        let data: {
+          success?: boolean | string;
+          message?: string;
+          error?: string;
+          errors?: Array<{ message?: string }>;
+        } = {};
         let isJson = false;
 
         try {
@@ -571,14 +616,18 @@ function initContactForm(): void {
           // Respons server bukan JSON valid.
         }
 
-        const msgText = String(data.message ?? data.error ?? '');
+        const firstFieldError = Array.isArray(data.errors)
+          ? data.errors.find((item) => typeof item?.message === 'string')?.message
+          : undefined;
+        const msgText = String(firstFieldError ?? data.message ?? data.error ?? '');
         const needsActivation = /activat|confirm/i.test(msgText);
         const ok = isFormSubmit
           ? response.ok && (data.success === true || data.success === 'true')
           : response.ok &&
             data.success !== false &&
             data.success !== 'false' &&
-            !data.error;
+            !data.error &&
+            (!Array.isArray(data.errors) || data.errors.length === 0);
 
         if (ok) {
           form.reset();
@@ -840,6 +889,7 @@ initMobileMenu();
 initScrollSpy();
 initProfilePhotoFallback();
 initProjectFilter();
+initContactBrandIcons();
 initContactForm();
 initFooterYear();
 initScrollProgress();

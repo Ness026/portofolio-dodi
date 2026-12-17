@@ -652,3 +652,197 @@ html[data-theme='dark'] .case-card {
     transition: none !important;
   }
 }
+/* =========================================================
+   KARTU INFO #about — KOTAK IKON SVG & ANTI-TERPOTONG
+   ========================================================= */
+
+/* Lebar kartu seimbang di desktop agar teks panjang tetap lega */
+#about .about-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+}
+
+#about .info-panel {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 1.05rem;
+}
+
+#about .info-row {
+  position: relative;
+  min-width: 0;
+  padding-left: 54px;
+  padding-bottom: 1rem;
+  min-height: calc(40px + 1rem);
+  border-bottom: 1px solid var(--color-border);
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+#about .info-row:last-child {
+  padding-bottom: 0;
+  min-height: 40px;
+  border-bottom: none;
+}
+
+/* Matikan ikon kecil di samping label agar tidak dobel */
+#about .info-row .info-label::before {
+  content: none;
+  display: none;
+}
+
+/* Kotak ikon SVG 40x40 di sebelah kiri setiap baris */
+#about .info-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(14, 116, 144, 0.22);
+  background-image:
+    var(--about-row-ico),
+    linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(13, 148, 136, 0.09) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size: 19px 19px, 100% 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+#about .info-row:hover::before {
+  transform: translateY(-1px) scale(1.04);
+  border-color: rgba(14, 116, 144, 0.42);
+  box-shadow:
+    0 6px 14px rgba(2, 132, 199, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+/* Ikon per baris — Mode Terang */
+#about .info-row:nth-child(1) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+#about .info-row:nth-child(2) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/%3E%3Cpath d='M22 10v6'/%3E%3Cpath d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/%3E%3C/svg%3E");
+}
+
+#about .info-row:nth-child(3) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+#about .info-row:nth-child(4) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+}
+
+/* Ikon per baris — Mode Gelap */
+:root[data-theme='dark'] #about .info-row::before {
+  border-color: rgba(125, 211, 252, 0.26);
+  background-image:
+    var(--about-row-ico),
+    linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(45, 212, 191, 0.1) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] #about .info-row:hover::before {
+  border-color: rgba(125, 211, 252, 0.48);
+  box-shadow:
+    0 6px 16px rgba(2, 6, 23, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] #about .info-row:nth-child(1) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] #about .info-row:nth-child(2) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/%3E%3Cpath d='M22 10v6'/%3E%3Cpath d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] #about .info-row:nth-child(3) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] #about .info-row:nth-child(4) {
+  --about-row-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+}
+
+/* Anti-terpotong untuk seluruh teks & tombol di dalam kartu */
+#about .info-label,
+#about .info-value,
+#about .cv-note {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+#about .info-label {
+  margin-bottom: 0.22rem;
+  line-height: 1.35;
+}
+
+#about .info-value {
+  line-height: 1.5;
+}
+
+#about .cv-note {
+  margin-top: 0.25rem;
+  line-height: 1.55;
+}
+
+#about .info-row .btn {
+  margin-top: 0.5rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Tablet & Mobile: kartu turun rapi 1 kolom */
+@media (max-width: 900px) {
+  #about .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* HP layar kecil (320px–480px): ruang teks maksimal, tidak mepet tepi */
+@media (max-width: 480px) {
+  #about .info-panel {
+    padding: 1.15rem;
+    gap: 0.9rem;
+  }
+
+  #about .info-row {
+    padding-left: 48px;
+    padding-bottom: 0.9rem;
+    min-height: calc(36px + 0.9rem);
+  }
+
+  #about .info-row:last-child {
+    padding-bottom: 0;
+    min-height: 36px;
+  }
+
+  #about .info-row::before {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-size: 17px 17px, 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .info-row::before {
+    transition: none;
+  }
+
+  #about .info-row:hover::before {
+    transform: none;
+  }
+}

@@ -8,29 +8,29 @@ export const profileData: ProfileData = {
     en: 'Informatics Engineering Student',
   },
   headline: {
-    id: 'Mahasiswa Teknik Informatika | Microsoft Office & Web Berbantuan AI',
-    en: 'Informatics Engineering Student | Microsoft Office & AI-Assisted Web',
+    id: 'Mahasiswa Teknik Informatika | Microsoft Office & Pengembangan Web Mandiri',
+    en: 'Informatics Engineering Student | Microsoft Office & Independent Web Projects',
   },
   heroTagline: {
-    id: 'Terbiasa di Microsoft Office dan membangun web mandiri dengan bantuan AI.',
-    en: 'Comfortable with Microsoft Office and building independent websites with AI assistance.',
+    id: 'Mewujudkan ide menjadi web yang rapi dan siap tayang, ditopang ketelitian administrasi serta pengalaman kerja lapangan.',
+    en: 'Turning ideas into clean, live websites, backed by disciplined administration habits and hands-on field experience.',
   },
   heroSummary: {
-    id: 'Mahasiswa semester 5 Teknik Informatika di Universitas Sehati Indonesia, Kosambi, Karawang. Sehari-hari menggunakan Microsoft Word dan Excel, membangun web serta komunitas mandiri dengan bantuan AI, dan sedang memperdalam JavaScript, editing video, dan Figma.',
-    en: '5th-semester Informatics Engineering student at Universitas Sehati Indonesia, Kosambi, Karawang. Experienced with Microsoft Word and Excel, building independent websites and communities with AI assistance, and currently learning JavaScript, video editing, and Figma.',
+    id: 'Mahasiswa semester 5 Teknik Informatika di Universitas Sehati Indonesia, Kosambi, Karawang. Terbiasa bekerja dengan Microsoft Word dan Excel, telah merilis beberapa proyek web serta komunitas digital yang aktif, dan terus memperdalam JavaScript, editing video, serta Figma.',
+    en: '5th-semester Informatics Engineering student at Universitas Sehati Indonesia, Kosambi, Karawang. Comfortable working with Microsoft Word and Excel, experienced in taking independent websites and digital communities live, and steadily deepening my skills in JavaScript, video editing, and Figma.',
   },
   aboutParagraphs: [
     {
-      id: 'Saya Dodi Rohaedi, lulusan SMAN 1 Banyusari (2024) yang saat ini menempuh semester 5 jurusan Teknik Informatika di Universitas Sehati Indonesia, Kosambi, Karawang.',
-      en: 'I am Dodi Rohaedi, a 2024 graduate of SMAN 1 Banyusari currently in my 5th semester of Informatics Engineering at Universitas Sehati Indonesia, Kosambi, Karawang.',
+      id: 'Saya Dodi Rohaedi, lulusan SMAN 1 Banyusari (2024) yang kini menempuh semester 5 Teknik Informatika di Universitas Sehati Indonesia, Kosambi, Karawang. Buat saya, hasil kerja yang baik itu sederhana: rapi dilihat, jelas fungsinya, dan selesai sesuai rencana.',
+      en: 'I am Dodi Rohaedi, a 2024 graduate of SMAN 1 Banyusari currently in my 5th semester of Informatics Engineering at Universitas Sehati Indonesia, Kosambi, Karawang. To me, good work is straightforward: clean to look at, clear in purpose, and delivered on schedule.',
     },
     {
-      id: 'Di keseharian, saya terbiasa menggunakan Microsoft Office (Word dan Excel) serta memiliki pengalaman lapangan membantu bongkar muat dan pengiriman barang bersama armada Lalamove (Mei–September 2025).',
-      en: 'I work comfortably with Microsoft Office (Word and Excel) and have hands-on field experience assisting with loading, unloading, and goods delivery with Lalamove (May–September 2025).',
+      id: 'Di luar urusan layar, saya sudah akrab dengan ritme kerja lapangan dan pelayanan langsung. Saya pernah membantu bongkar muat serta pengantaran barang bersama armada Lalamove (Mei–September 2025) dan ikut menangani operasional harian di Toko Sayur Medan sekitar tiga bulan. Pengalaman ini melatih ketepatan waktu, tanggung jawab, dan komunikasi langsung, melengkapi kebiasaan kerja harian saya dengan Microsoft Word dan Excel.',
+      en: 'Beyond the screen, I am comfortable with fast-paced field work and customer-facing routines. I assisted with loading, unloading, and goods delivery with Lalamove (May–September 2025) and supported daily store operations at Toko Sayur Medan for about three months. Those roles sharpened my punctuality, reliability, and communication, complementing my everyday use of Microsoft Word and Excel.',
     },
     {
-      id: 'Untuk proyek digital, saya membangun dan mengelola beberapa website serta komunitas mandiri dengan alur kerja berbantuan AI (mulai dari konsep, revisi kode lokal, pengujian, hingga tayang). Saat ini saya juga aktif mempelajari JavaScript dasar, editing video, dan Figma. Untuk karya kreatif tertentu, saya memakai alias LYTHNESS.',
-      en: 'On the digital side, I build and manage independent websites and online communities using an AI-assisted workflow—from concept, local edits, and testing through launch. I am also actively learning basic JavaScript, video editing, and Figma. For selected creative work, I use the alias LYTHNESS.',
+      id: 'Di ranah digital, saya membangun dan mengelola situs web serta komunitas online dari nol sampai tayang menggunakan alur kerja modern berbantuan AI. Peran saya mencakup penyusunan konsep, perapian kode di lokal, pengujian tampilan, hingga rilis ke GitHub dan Vercel. Di waktu yang sama, saya terus mengasah JavaScript dasar, editing video, dan Figma agar makin mandiri di setiap tahap. Untuk proyek kreatif dan komunitas, saya menggunakan alias LYTHNESS.',
+      en: 'On the digital side, I take independent websites and online communities from concept to launch using a modern AI-assisted workflow. My hands-on role covers planning, local code edits, testing, and deployment through GitHub and Vercel. Alongside that, I am actively building my foundation in JavaScript, video editing, and Figma so I can own more of the process directly. For selected creative and community work, I go by LYTHNESS.',
     },
   ],
   locationLabel: {
@@ -54,17 +54,17 @@ export const profileData: ProfileData = {
     available: false,
     filePath: '/documents/dodi-rohaedi-cv.pdf',
     label: {
-      id: 'Unduh CV',
-      en: 'Download CV',
+      id: 'Unduh CV (PDF)',
+      en: 'Download CV (PDF)',
     },
     unavailableNote: {
-      id: 'CV PDF akan segera tersedia.',
-      en: 'PDF CV will be available soon.',
+      id: 'Tersedia langsung atas permintaan melalui email atau WhatsApp.',
+      en: 'Available directly on request via email or WhatsApp.',
     },
   },
   footerQuote: {
-    id: 'Dibuat dengan jujur, rapi, dan siap berkembang.',
-    en: 'Built honestly, cleanly, and ready to grow.',
+    id: 'Kerja rapi, komunikasi jelas, dan terus bertumbuh.',
+    en: 'Clean work, clear communication, and steady growth.',
   },
   siteMeta: {
     defaultTitle: {
@@ -72,8 +72,8 @@ export const profileData: ProfileData = {
       en: 'Dodi Rohaedi — Portfolio',
     },
     defaultDescription: {
-      id: 'Portofolio Dodi Rohaedi, mahasiswa Teknik Informatika semester 5 di Universitas Sehati Indonesia, Karawang. Terbiasa dengan Microsoft Office (Word, Excel), pengelolaan web berbantuan AI, dan komunitas digital.',
-      en: 'Portfolio of Dodi Rohaedi, a 5th-semester Informatics Engineering student at Universitas Sehati Indonesia, Karawang. Familiar with Microsoft Office (Word, Excel), AI-assisted web projects, and online communities.',
+      id: 'Portofolio resmi Dodi Rohaedi, mahasiswa Teknik Informatika semester 5 di Universitas Sehati Indonesia, Karawang. Berpengalaman di Microsoft Office, kerja operasional, dan pengelolaan proyek web mandiri dari konsep hingga tayang.',
+      en: 'Official portfolio of Dodi Rohaedi, a 5th-semester Informatics Engineering student at Universitas Sehati Indonesia, Karawang. Focused on Microsoft Office, operations, and taking independent web projects from concept to launch.',
     },
     ogImagePath: '/images/og-cover.png',
   },

@@ -12,7 +12,7 @@ export const projectsData: readonly ProjectItem[] = [
     },
     yearLabel: '2025 — Sekarang',
     roleLabel: {
-      id: 'Inisiator & Pengelola Komunitas',
+      id: 'Pendiri & Pengelola Komunitas',
       en: 'Founder & Community Manager',
     },
     projectTypeLabel: {
@@ -29,69 +29,69 @@ export const projectsData: readonly ProjectItem[] = [
       isPlaceholder: false,
     },
     shortDescription: {
-      id: 'Portal web dan komunitas kreator anime Indonesia yang berdiri sejak Februari 2025 — memuat jadwal tayang WIB, grafik rating episode, database seiyuu, serta ruang kolaborasi anggota.',
-      en: 'An Indonesian anime creator community and web portal established in February 2025, featuring WIB airing schedules, episode rating charts, a seiyuu database, and collaboration spaces.',
+      id: 'Portal web dan komunitas kreator anime Indonesia yang aktif sejak Februari 2025, memuat jadwal tayang WIB, grafik rating, database seiyuu, dan aset editing.',
+      en: 'An active Indonesian anime creator community and web portal since February 2025, featuring WIB schedules, rating charts, a seiyuu database, and editing assets.',
     },
     overview: {
-      id: 'AMBANIMESQD adalah komunitas kreator dan media anime independen yang saya dirikan pada 8 Februari 2025. Website ini dibangun dengan bantuan AI untuk merangkum jadwal tayang anime (WIB), grafik rating episode, database seiyuu, artikel panduan, serta pustaka aset editing bagi anggota di Discord dan WhatsApp.',
-      en: 'AMBANIMESQD is an independent anime media and creator community I started on February 8, 2025. Built with AI assistance, the website gathers WIB airing schedules, episode rating charts, a seiyuu database, guide articles, and an editing asset library for Discord and WhatsApp members.',
+      id: 'AMBANIMESQD adalah komunitas kreator dan media anime independen yang saya rintis sejak 8 Februari 2025. Situsnya dirancang sebagai satu pintu informasi bagi anggota di Discord dan WhatsApp—mulai dari jadwal tayang harian (WIB), grafik rating episode, direktori seiyuu, artikel panduan, hingga pustaka aset editing.',
+      en: 'AMBANIMESQD is an independent anime media and creator community I started on February 8, 2025. The website serves as a single hub for Discord and WhatsApp members—bringing together daily WIB airing schedules, episode rating charts, a seiyuu directory, guide articles, and an editing asset library.',
     },
     objectives: [
       {
-        id: 'Menyediakan pusat informasi jadwal anime dan aset editing yang mudah diakses anggota.',
-        en: 'Provide an accessible hub for anime schedules and editing resources.',
+        id: 'Menyatukan informasi jadwal anime dan kebutuhan editing dalam satu situs yang cepat dan mudah dipahami.',
+        en: 'Bring anime schedules and editing resources together in one clear, accessible website.',
       },
       {
-        id: 'Membangun komunitas diskusi anime dan mabar yang tertib dan ramah bagi pemula.',
-        en: 'Maintain a welcoming, well-moderated space for anime discussions and gaming.',
+        id: 'Menjaga ruang diskusi anime dan mabar tetap tertib, aktif, serta ramah bagi anggota baru.',
+        en: 'Keep anime discussions and gaming hangouts organized, active, and welcoming for newcomers.',
       },
       {
-        id: 'Memanfaatkan bot Discord dan web sederhana untuk meringankan pengelolaan rutin.',
-        en: 'Use basic Discord bots and a simple website to streamline daily operations.',
+        id: 'Mengurangi kerja manual lewat pemanfaatan bot Discord dan halaman web yang terstruktur.',
+        en: 'Cut down repetitive admin work through Discord automation and structured web pages.',
       },
     ],
     features: [
       {
         id: 'Jadwal tayang anime harian (WIB), grafik rating episode, dan direktori profil seiyuu.',
-        en: 'Daily anime airing schedule (WIB), episode rating charts, and seiyuu directory.',
+        en: 'Daily anime airing schedule (WIB), episode rating charts, and seiyuu profile directory.',
       },
       {
-        id: 'Editorial Studio di browser (12 template & 10 tema) untuk membuat poster daftar karakter.',
-        en: 'Browser-based Editorial Studio (12 templates & 10 themes) for composing character posters.',
+        id: 'Editorial Studio langsung di browser (12 template & 10 tema) untuk menyusun poster daftar karakter.',
+        en: 'Browser-based Editorial Studio (12 templates & 10 themes) for creating character list posters.',
       },
       {
-        id: 'Direktori artikel panduan, etalase karya kreator, kartu anggota, dan pustaka aset editing.',
-        en: 'Guide articles, creator showcase, member cards, and editing asset library.',
+        id: 'Artikel panduan, etalase karya kreator, kartu anggota, serta pustaka aset editing siap pakai.',
+        en: 'Guide articles, creator showcase, member cards, and a ready-to-use editing asset library.',
       },
     ],
     contributions: [
       {
-        id: 'Mengelola komunitas harian, aturan server Discord, dan grup WhatsApp resmi.',
-        en: 'Managed daily community activity, Discord server rules, and the WhatsApp group.',
+        id: 'Merintis dan mengelola aktivitas komunitas harian, aturan server Discord, serta grup WhatsApp resmi.',
+        en: 'Launched and managed daily community operations, Discord server rules, and the official WhatsApp group.',
       },
       {
-        id: 'Merancang konsep, menyunting kode lokal, menguji, dan menayangkan website dengan bantuan AI.',
-        en: 'Planned the layout, edited local code, tested, and deployed the site with AI assistance.',
+        id: 'Memimpin alur pembuatan web dari konsep struktur, penyuntingan lokal, pengujian fitur, hingga rilis ke domain publik.',
+        en: 'Led the web workflow from structural planning and local edits to testing and live deployment on a custom domain.',
       },
       {
-        id: 'Mengatur publikasi konten dan promosi di TikTok (#ambanimesqd).',
-        en: 'Handled content publishing and promotion on TikTok (#ambanimesqd).',
+        id: 'Mengatur jadwal publikasi dan promosi lintas konten di TikTok (#ambanimesqd).',
+        en: 'Coordinated content publishing and community promotion on TikTok (#ambanimesqd).',
       },
     ],
     technologies: {
       confirmed: [
-        { id: 'Pembuatan Web Berbantuan AI', en: 'AI-Assisted Web Building' },
-        { id: 'Pengelolaan Discord & WhatsApp', en: 'Discord & WhatsApp Management' },
-        { id: 'Konten & Promosi TikTok', en: 'TikTok Content & Promotion' },
+        { id: 'Pengelolaan Web & Rilis Mandiri (AI-Assisted)', en: 'Independent Web Delivery (AI-Assisted)' },
+        { id: 'Manajemen Komunitas Discord & WhatsApp', en: 'Discord & WhatsApp Community Management' },
+        { id: 'Konten & Publikasi TikTok', en: 'TikTok Content & Publishing' },
       ],
       editableNote: {
-        id: 'Dikembangkan dengan alur kerja berbantuan AI (konsep, revisi, uji lokal, dan publikasi dikelola mandiri).',
-        en: 'Built using an AI-assisted workflow with concept, local edits, testing, and deployment handled independently.',
+        id: 'Dikembangkan melalui alur kerja modern berbantuan AI—seluruh konsep, revisi lokal, pengujian, dan pengelolaan tayang ditangani mandiri.',
+        en: 'Built with a modern AI-assisted workflow—concept, local revisions, testing, and ongoing publishing are handled independently.',
       },
     },
     credibilityNote: {
-      id: 'Merupakan proyek komunitas mandiri di luar pekerjaan formal.',
-      en: 'Independent community project outside of formal employment.',
+      id: 'Inisiatif komunitas mandiri yang dikelola konsisten di luar kegiatan akademik dan pekerjaan formal.',
+      en: 'An independent community initiative maintained outside formal employment and coursework.',
     },
   },
   {
@@ -105,12 +105,12 @@ export const projectsData: readonly ProjectItem[] = [
     },
     yearLabel: '2026',
     roleLabel: {
-      id: 'Pembuat & Penata Halaman Web',
-      en: 'Web Builder & Page Layout',
+      id: 'Pengembang & Penata Halaman Web',
+      en: 'Web Builder & Layout Lead',
     },
     projectTypeLabel: {
       id: 'Proyek Website Usaha',
-      en: 'Small Business Website Project',
+      en: 'Local Business Website',
     },
     liveUrl: 'https://seserahan-kalandra.vercel.app/',
     previewImage: {
@@ -122,59 +122,59 @@ export const projectsData: readonly ProjectItem[] = [
       isPlaceholder: false,
     },
     shortDescription: {
-      id: 'Halaman katalog dan pemesanan jasa hias serta sewa box seserahan untuk area Gempol, Banyusari, Karawang dan sekitarnya.',
-      en: 'A catalog and inquiry page for seserahan decoration and box rental services covering Gempol, Banyusari, Karawang, and nearby areas.',
+      id: 'Website katalog dan pemesanan jasa hias serta sewa box seserahan untuk area Gempol, Banyusari, Karawang—dirancang nyaman di layar ponsel.',
+      en: 'A mobile-friendly catalog and booking page for seserahan styling and box rentals serving Gempol, Banyusari, Karawang.',
     },
     overview: {
-      id: 'Website ini dibuat dengan bantuan AI untuk membantu usaha jasa hias dan sewa box seserahan serta bingkai mahar menampilkan katalog visual, daftar layanan, lokasi studio di Jayamukti, Banyusari, Karawang, dan jalur pemesanan lewat WhatsApp.',
-      en: 'Built with AI assistance to help a local seserahan styling and dowry-frame rental service present its lookbook, services, studio location in Jayamukti, Banyusari, Karawang, and WhatsApp inquiry flow.',
+      id: 'Halaman ini dibangun untuk membantu usaha lokal jasa hias seserahan dan bingkai mahar tampil lebih meyakinkan di mata calon pelanggan. Seluruh info penting—mulai dari katalog visual, pilihan layanan, alamat studio di Jayamukti, Banyusari, Karawang, hingga tombol konsultasi WhatsApp—dirangkum dalam satu alur baca yang ringan.',
+      en: 'Built to give a local seserahan styling and dowry-frame rental service a sharper, more trustworthy online presence. Key details—lookbook photos, service options, the studio address in Jayamukti, Banyusari, Karawang, and direct WhatsApp inquiries—sit inside one lightweight browsing flow.',
     },
     objectives: [
       {
-        id: 'Menampilkan layanan sewa box dan jasa hias secara rapi agar mudah dibaca calon pelanggan.',
-        en: 'Present box rental and styling services clearly for prospective customers.',
+        id: 'Menyajikan katalog layanan dan contoh hasil rangkaian secara rapi agar pelanggan cepat yakin sebelum bertanya.',
+        en: 'Present services and sample arrangements cleanly so prospective clients can decide with confidence.',
       },
       {
-        id: 'Memastikan halaman tetap nyaman dibuka lewat ponsel maupun laptop.',
-        en: 'Keep the page easy to browse on both mobile phones and desktops.',
+        id: 'Menjaga kenyamanan baca dan proporsi tampilan saat dibuka dari ponsel pelanggan maupun layar laptop.',
+        en: 'Ensure smooth readability and balanced layout across both mobile phones and desktop screens.',
       },
       {
-        id: 'Mempermudah pelanggan menanyakan harga dan jadwal lewat WhatsApp.',
-        en: 'Make it simple for customers to ask about pricing and dates via WhatsApp.',
+        id: 'Memangkas langkah calon pembeli untuk mengecek ketersediaan tanggal dan harga lewat WhatsApp.',
+        en: 'Shorten the path for customers checking dates and pricing over WhatsApp.',
       },
     ],
     features: [
       {
-        id: 'Ringkasan layanan sewa box acrylic & tray, jasa hias custom floral, dan jangkauan area.',
-        en: 'Overview of acrylic & tray rentals, custom floral styling, and service coverage.',
+        id: 'Rincian layanan sewa box acrylic & tray, jasa hias custom floral, dan wilayah jangkauan pengantaran.',
+        en: 'Clear breakdown of acrylic & tray rentals, custom floral styling, and delivery coverage.',
       },
       {
-        id: 'Galeri lookbook untuk menampilkan contoh rangkaian seserahan (The Archive).',
-        en: 'Lookbook gallery showcasing example seserahan arrangements (The Archive).',
+        id: 'Galeri lookbook (The Archive) untuk memamerkan contoh hasil dekorasi seserahan secara visual.',
+        en: 'Visual lookbook gallery (The Archive) showcasing completed seserahan arrangements.',
       },
       {
-        id: 'Informasi lokasi studio, tautan Instagram (@seserahan.bykalandra), dan WhatsApp admin.',
-        en: 'Studio location details, Instagram (@seserahan.bykalandra), and WhatsApp contact.',
+        id: 'Informasi lokasi studio, tautan Instagram (@seserahan.bykalandra), dan akses langsung ke WhatsApp admin.',
+        en: 'Studio address details, Instagram link (@seserahan.bykalandra), and direct WhatsApp contact.',
       },
     ],
     contributions: [
       {
-        id: 'Menyusun struktur halaman, teks informasi, dan publikasi ke Vercel dengan bantuan AI.',
-        en: 'Organized page structure, copy, and Vercel deployment with AI assistance.',
+        id: 'Menyusun alur informasi, teks promosi yang jelas, dan penataan halaman responsif hingga tayang di Vercel.',
+        en: 'Structured the page flow, clear copywriting, and responsive layout through Vercel deployment.',
       },
       {
-        id: 'Menyesuaikan tata letak visual agar tampilan tetap rapi di layar ponsel.',
-        en: 'Adjusted layout spacing so the site stays clean on mobile screens.',
+        id: 'Menyesuaikan jarak elemen dan ukuran visual agar katalog tetap nyaman diakses dari ponsel.',
+        en: 'Tuned spacing and visual sizing so the catalog stays comfortable to browse on mobile.',
       },
     ],
     technologies: {
       confirmed: [
-        { id: 'Pembuatan Web Berbantuan AI', en: 'AI-Assisted Web Building' },
-        { id: 'Deployment Vercel', en: 'Vercel Deployment' },
+        { id: 'Tata Letak Web Responsif (AI-Assisted)', en: 'Responsive Web Layout (AI-Assisted)' },
+        { id: 'Rilis & Hosting Vercel', en: 'Vercel Deployment & Hosting' },
       ],
       editableNote: {
-        id: 'Dibangun dengan alur kerja berbantuan AI dan diuji mandiri sebelum tayang.',
-        en: 'Built using an AI-assisted workflow and tested independently before launch.',
+        id: 'Dibangun melalui alur kerja berbantuan AI, lalu diuji dan dirapikan secara mandiri sebelum dipublikasikan.',
+        en: 'Built using an AI-assisted workflow, then reviewed and tested independently before going live.',
       },
     },
   },
@@ -206,47 +206,47 @@ export const projectsData: readonly ProjectItem[] = [
       isPlaceholder: false,
     },
     shortDescription: {
-      id: 'Ruang web pribadi bergaya atelier untuk menampilkan minat kreatif, tautan media sosial, dan eksperimen antarmuka ringan.',
-      en: 'A personal atelier-style web space sharing creative interests, social links, and lightweight interface experiments.',
+      id: 'Ruang web pribadi bergaya atelier yang memadukan tautan sosial, eksperimen visual, jam WIB, fitur kirim surat, dan pemutar musik.',
+      en: 'An atelier-inspired personal web space combining social links, visual experiments, a WIB clock, a letter feature, and a music player.',
     },
     overview: {
-      id: 'LYTHNESS adalah halaman personal sekunder untuk bereksperimen dengan konsep visual dan tata letak kreatif. Untuk seluruh keperluan lamaran kerja dan dokumen resmi, saya tetap menggunakan nama lengkap Dodi Rohaedi.',
-      en: 'LYTHNESS is a secondary personal page used to experiment with visual concepts and creative layouts. All job applications and official records use my legal name, Dodi Rohaedi.',
+      id: 'LYTHNESS adalah halaman personal sekunder tempat saya mengasah kepekaan visual, komposisi antarmuka, dan alur interaksi ringan dalam format situs sungguhan. Untuk seluruh keperluan lamaran kerja, administrasi, dan identitas resmi, saya tetap menggunakan nama lengkap Dodi Rohaedi.',
+      en: 'LYTHNESS is a secondary personal space where I sharpen my visual eye, interface layout, and lightweight interactions inside a live website. All job applications, documents, and official communications remain under my legal name, Dodi Rohaedi.',
     },
     objectives: [
       {
-        id: 'Menyediakan wadah sederhana untuk mengumpulkan tautan sosial dan minat pribadi.',
-        en: 'Create a simple hub for social links and personal interests.',
+        id: 'Menghadirkan satu halaman personal yang menyatukan profil singkat dan seluruh tautan sosial secara berkarakter.',
+        en: 'Create one distinctive personal hub gathering a short profile and active social links.',
       },
       {
-        id: 'Belajar menata nuansa visual dan interaksi ringan melalui proyek nyata.',
-        en: 'Practice visual direction and lightweight interactions through a live page.',
+        id: 'Mengasah insting tata letak, tipografi, dan detail interaksi kecil melalui proyek yang aktif dipakai.',
+        en: 'Practice layout rhythm, typography, and subtle UI interactions on a real live page.',
       },
     ],
     features: [
       {
-        id: 'Halaman profil pribadi dan direktori tautan kanal sosial.',
-        en: 'Personal profile view and social channel directory.',
+        id: 'Tampilan profil pribadi dan direktori tautan kanal sosial yang tertata rapi.',
+        en: 'Personal profile section and neatly organized social channel directory.',
       },
       {
-        id: 'Tampilan jam analog & digital WIB, status aktivitas, fitur kirim surat, dan pemutar musik.',
-        en: 'Analog & digital WIB clock, activity status, letter feature, and music player.',
+        id: 'Jam analog & digital WIB, indikator status aktivitas, fitur kirim surat interaktif, serta pemutar musik.',
+        en: 'Analog & digital WIB clock, activity status indicator, interactive letter box, and music player.',
       },
     ],
     contributions: [
       {
-        id: 'Menentukan konsep visual, isi halaman, dan memelihara situs dengan bantuan AI.',
-        en: 'Defined the visual concept, content, and site maintenance with AI assistance.',
+        id: 'Menentukan arah visual, menyusun konten, serta memelihara pembaruan halaman hingga tayang stabil.',
+        en: 'Directed the visual tone, curated the content, and maintained updates to keep the page live.',
       },
     ],
     technologies: {
       confirmed: [
-        { id: 'Pembuatan Web Berbantuan AI', en: 'AI-Assisted Web Building' },
-        { id: 'Tata Letak & Konsep Visual', en: 'Layout & Visual Concept' },
+        { id: 'Konsep Visual & Tata Letak', en: 'Visual Direction & Layout' },
+        { id: 'Pengembangan Web Mandiri (AI-Assisted)', en: 'Independent Web Building (AI-Assisted)' },
       ],
       editableNote: {
-        id: 'Halaman pribadi sebagai ruang belajar dan eksplorasi kreatif.',
-        en: 'Personal sandbox for learning and creative exploration.',
+        id: 'Ruang eksplorasi pribadi untuk terus mengasah kepekaan visual dan pengalaman antarmuka.',
+        en: 'A personal sandbox for continuously refining visual taste and interface feel.',
       },
     },
     credibilityNote: {
