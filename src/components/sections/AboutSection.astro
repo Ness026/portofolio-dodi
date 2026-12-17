@@ -1,7 +1,8 @@
 ---
 import { profileData } from '@/data/profile';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import Icon from '@/components/ui/Icon.astro';
+
+const cvDownloadName = 'CV-Dodi-Rohaedi.pdf';
 ---
 
 <section id="about" class="section section-alt" aria-labelledby="about-heading">
@@ -25,47 +26,935 @@ import Icon from '@/components/ui/Icon.astro';
         ))}
       </div>
 
-      <aside class="info-panel" aria-label="Ringkasan identitas">
-        <div class="info-row">
-          <span class="info-label" data-lang-id="Nama Lengkap" data-lang-en="Full Name">Nama Lengkap</span>
-          <span class="info-value">{profileData.fullName}</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label" data-lang-id="Status / Fokus" data-lang-en="Status / Focus">Status / Fokus</span>
-          <span class="info-value" data-lang-id={profileData.headline.id} data-lang-en={profileData.headline.en}>{profileData.headline.id}</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label" data-lang-id="Lokasi" data-lang-en="Location">Lokasi</span>
-          <span
-            class="info-value"
-            data-lang-id={profileData.locationLabel.id}
-            data-lang-en={profileData.locationLabel.en}
-          >
-            {profileData.locationLabel.id}
+      <aside class="info-panel dr-about-panel" aria-label="Ringkasan identitas">
+        <div class="info-row dr-about-row">
+          <span class="dr-about-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
           </span>
+          <div class="dr-about-row__body">
+            <span class="info-label" data-lang-id="Nama Lengkap" data-lang-en="Full Name">
+              Nama Lengkap
+            </span>
+            <span class="info-value">{profileData.fullName}</span>
+          </div>
         </div>
-        <div class="info-row">
-          <span class="info-label" data-lang-id="Curriculum Vitae (CV)" data-lang-en="Curriculum Vitae (CV)">
-            Curriculum Vitae (CV)
+
+        <div class="info-row dr-about-row">
+          <span class="dr-about-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
           </span>
-          {profileData.cv.available ? (
-            <a href={profileData.cv.filePath} download class="btn btn-primary btn-sm">
-              <Icon name="download" size={14} />
-              <span data-lang-id={profileData.cv.label.id} data-lang-en={profileData.cv.label.en}>
-                {profileData.cv.label.id}
-              </span>
-            </a>
-          ) : (
-            <p
-              class="cv-note"
-              data-lang-id={profileData.cv.unavailableNote.id}
-              data-lang-en={profileData.cv.unavailableNote.en}
+          <div class="dr-about-row__body">
+            <span class="info-label" data-lang-id="Status / Fokus" data-lang-en="Status / Focus">
+              Status / Fokus
+            </span>
+            <span
+              class="info-value"
+              data-lang-id={profileData.headline.id}
+              data-lang-en={profileData.headline.en}
             >
-              {profileData.cv.unavailableNote.id}
-            </p>
-          )}
+              {profileData.headline.id}
+            </span>
+          </div>
+        </div>
+
+        <div class="info-row dr-about-row">
+          <span class="dr-about-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <div class="dr-about-row__body">
+            <span class="info-label" data-lang-id="Lokasi" data-lang-en="Location">
+              Lokasi
+            </span>
+            <span
+              class="info-value"
+              data-lang-id={profileData.locationLabel.id}
+              data-lang-en={profileData.locationLabel.en}
+            >
+              {profileData.locationLabel.id}
+            </span>
+          </div>
+        </div>
+
+        <div class="info-row dr-about-row dr-about-row--cv">
+          <span class="dr-about-icon dr-about-icon--accent" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+          </span>
+          <div class="dr-about-row__body">
+            <span
+              class="info-label"
+              data-lang-id="Curriculum Vitae (CV)"
+              data-lang-en="Curriculum Vitae (CV)"
+            >
+              Curriculum Vitae (CV)
+            </span>
+
+            {profileData.cv.available ? (
+              <div class="dr-cv-block">
+                <p
+                  class="dr-cv-meta"
+                  data-lang-id="PDF · A4 · 1 Halaman"
+                  data-lang-en="PDF · A4 · 1 Page"
+                >
+                  PDF · A4 · 1 Halaman
+                </p>
+
+                <div class="dr-cv-actions" role="group" aria-label="Aksi CV">
+                  <button
+                    type="button"
+                    class="dr-cv-btn dr-cv-btn--secondary"
+                    data-cv-preview-open
+                    data-cv-src={profileData.cv.filePath}
+                    aria-haspopup="dialog"
+                    aria-controls="dr-cv-modal"
+                  >
+                    <svg class="dr-cv-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span data-lang-id="Preview CV" data-lang-en="Preview CV">
+                      Preview CV
+                    </span>
+                  </button>
+
+                  <a
+                    href={profileData.cv.filePath}
+                    download={cvDownloadName}
+                    class="dr-cv-btn dr-cv-btn--primary"
+                    data-cv-download
+                  >
+                    <svg class="dr-cv-ico dr-cv-ico--dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" x2="12" y1="15" y2="3" />
+                    </svg>
+                    <svg class="dr-cv-ico dr-cv-ico--ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span
+                      data-cv-dl-label
+                      data-lang-id={profileData.cv.label.id}
+                      data-lang-en={profileData.cv.label.en}
+                    >
+                      {profileData.cv.label.id}
+                    </span>
+                  </a>
+                </div>
+
+                <p class="dr-cv-status" data-cv-status aria-live="polite"></p>
+              </div>
+            ) : (
+              <p
+                class="cv-note"
+                data-lang-id={profileData.cv.unavailableNote.id}
+                data-lang-en={profileData.cv.unavailableNote.en}
+              >
+                {profileData.cv.unavailableNote.id}
+              </p>
+            )}
+          </div>
         </div>
       </aside>
     </div>
   </div>
+
+  {profileData.cv.available && (
+    <dialog
+      id="dr-cv-modal"
+      class="dr-cv-modal"
+      aria-labelledby="dr-cv-modal-title"
+      aria-describedby="dr-cv-modal-sub"
+      data-cv-modal
+    >
+      <div class="dr-cv-modal__shell">
+        <header class="dr-cv-modal__header">
+          <div class="dr-cv-modal__brand">
+            <span class="dr-about-icon dr-about-icon--accent" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+            </span>
+            <div class="dr-cv-modal__titles">
+              <h3
+                id="dr-cv-modal-title"
+                class="dr-cv-modal__title"
+                data-lang-id={`Pratinjau CV — ${profileData.fullName}`}
+                data-lang-en={`CV Preview — ${profileData.fullName}`}
+              >
+                Pratinjau CV — {profileData.fullName}
+              </h3>
+              <p
+                id="dr-cv-modal-sub"
+                class="dr-cv-modal__sub"
+                data-lang-id="Dokumen PDF · Ukuran A4 · Siap Cetak"
+                data-lang-en="PDF Document · A4 Size · Print Ready"
+              >
+                Dokumen PDF · Ukuran A4 · Siap Cetak
+              </p>
+            </div>
+          </div>
+
+          <div class="dr-cv-modal__tools">
+            <a
+              href={profileData.cv.filePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dr-cv-btn dr-cv-btn--secondary dr-cv-btn--compact"
+            >
+              <svg class="dr-cv-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+              <span data-lang-id="Buka Tab Baru" data-lang-en="Open in New Tab">
+                Buka Tab Baru
+              </span>
+            </a>
+
+            <a
+              href={profileData.cv.filePath}
+              download={cvDownloadName}
+              class="dr-cv-btn dr-cv-btn--primary dr-cv-btn--compact"
+              data-cv-download
+            >
+              <svg class="dr-cv-ico dr-cv-ico--dl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <svg class="dr-cv-ico dr-cv-ico--ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span
+                data-cv-dl-label
+                data-lang-id="Unduh PDF"
+                data-lang-en="Download PDF"
+              >
+                Unduh PDF
+              </span>
+            </a>
+
+            <button
+              type="button"
+              class="dr-cv-modal__close"
+              data-cv-modal-close
+              aria-label="Tutup pratinjau CV"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="dr-cv-modal__mobile-tip" role="note">
+          <svg class="dr-cv-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <span
+            data-lang-id="Jika pratinjau tidak tampil otomatis di browser HP, ketuk Buka Tab Baru atau Unduh PDF di atas."
+            data-lang-en="If the PDF preview does not appear on your phone browser, tap Open in New Tab or Download PDF above."
+          >
+            Jika pratinjau tidak tampil otomatis di browser HP, ketuk Buka Tab Baru atau Unduh PDF di atas.
+          </span>
+        </div>
+
+        <div class="dr-cv-modal__viewer">
+          <div class="dr-cv-modal__loading" data-cv-loading>
+            <span class="dr-cv-spinner" aria-hidden="true"></span>
+            <span data-lang-id="Memuat pratinjau CV..." data-lang-en="Loading CV preview...">
+              Memuat pratinjau CV...
+            </span>
+          </div>
+          <iframe
+            class="dr-cv-modal__frame"
+            data-cv-iframe
+            title={`Pratinjau CV ${profileData.fullName}`}
+          ></iframe>
+        </div>
+
+        <footer class="dr-cv-modal__footer">
+          <span
+            data-lang-id="Tekan Esc atau klik area luar untuk menutup pratinjau."
+            data-lang-en="Press Esc or click outside to close preview."
+          >
+            Tekan Esc atau klik area luar untuk menutup pratinjau.
+          </span>
+        </footer>
+      </div>
+    </dialog>
+  )}
 </section>
+
+<script>
+  import { getActiveLanguage } from '@/scripts/i18n';
+
+  function initCvExperience(): void {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-cv-modal]');
+    const iframe = dialog?.querySelector<HTMLIFrameElement>('[data-cv-iframe]') ?? null;
+    const loadingEl = dialog?.querySelector<HTMLElement>('[data-cv-loading]') ?? null;
+    const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-cv-modal-close]') ?? null;
+    const statusEl = document.querySelector<HTMLElement>('[data-cv-status]');
+
+    let lastTrigger: HTMLElement | null = null;
+    let prevOverflow = '';
+    let loadingTimer: number | undefined;
+
+    const syncModalA11y = (): void => {
+      const lang = getActiveLanguage();
+      closeBtn?.setAttribute(
+        'aria-label',
+        lang === 'en' ? 'Close CV preview' : 'Tutup pratinjau CV'
+      );
+      iframe?.setAttribute(
+        'title',
+        lang === 'en' ? 'Dodi Rohaedi CV Preview' : 'Pratinjau CV Dodi Rohaedi'
+      );
+    };
+
+    const hideLoader = (): void => {
+      if (loadingTimer !== undefined) {
+        window.clearTimeout(loadingTimer);
+        loadingTimer = undefined;
+      }
+      if (loadingEl) loadingEl.hidden = true;
+    };
+
+    const openPreview = (src: string, trigger: HTMLElement): void => {
+      if (!dialog || !src) {
+        if (src) window.open(src, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      lastTrigger = trigger;
+      syncModalA11y();
+
+      if (iframe && !iframe.getAttribute('src')) {
+        if (loadingEl) loadingEl.hidden = false;
+        iframe.addEventListener('load', hideLoader, { once: true });
+        iframe.setAttribute('src', `${src}#view=FitH`);
+        loadingTimer = window.setTimeout(hideLoader, 2800);
+      } else {
+        hideLoader();
+      }
+
+      prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+
+      closeBtn?.focus();
+    };
+
+    const closePreview = (): void => {
+      if (!dialog) return;
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+        document.body.style.overflow = prevOverflow;
+        lastTrigger?.focus();
+      }
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-cv-preview-open]').forEach((btn) => {
+      if (btn.dataset.cvBound === 'true') return;
+      btn.dataset.cvBound = 'true';
+      btn.addEventListener('click', () => {
+        const src = (btn.dataset.cvSrc ?? '').trim();
+        openPreview(src, btn);
+      });
+    });
+
+    if (dialog && dialog.dataset.cvBound !== 'true') {
+      dialog.dataset.cvBound = 'true';
+
+      closeBtn?.addEventListener('click', closePreview);
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          closePreview();
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        document.body.style.overflow = prevOverflow;
+        hideLoader();
+        lastTrigger?.focus();
+      });
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-cv-download]').forEach((link) => {
+      if (link.dataset.cvBound === 'true') return;
+      link.dataset.cvBound = 'true';
+      let resetTimer: number | undefined;
+
+      link.addEventListener('click', () => {
+        const lang = getActiveLanguage();
+        const labelEl = link.querySelector<HTMLElement>('[data-cv-dl-label]');
+
+        link.classList.add('is-downloaded');
+        if (labelEl) {
+          labelEl.textContent = lang === 'en' ? 'Downloading...' : 'Mengunduh...';
+        }
+        if (statusEl) {
+          statusEl.textContent =
+            lang === 'en'
+              ? 'CV PDF download started (CV-Dodi-Rohaedi.pdf).'
+              : 'Unduhan CV PDF dimulai (CV-Dodi-Rohaedi.pdf).';
+        }
+
+        if (resetTimer !== undefined) {
+          window.clearTimeout(resetTimer);
+        }
+        resetTimer = window.setTimeout(() => {
+          link.classList.remove('is-downloaded');
+          const activeLang = getActiveLanguage();
+          if (labelEl) {
+            const restored =
+              activeLang === 'en' ? labelEl.dataset.langEn : labelEl.dataset.langId;
+            if (restored) labelEl.textContent = restored;
+          }
+          if (statusEl) {
+            statusEl.textContent = '';
+          }
+        }, 2800);
+      });
+    });
+
+    window.addEventListener('dr:langchange', syncModalA11y);
+    syncModalA11y();
+  }
+
+  initCvExperience();
+</script>
+
+<style>
+  /* Matikan ikon pseudo-elemen lama dari global.css agar tidak ganda */
+  :global(#about .info-row::before),
+  :global(#about .info-row::after),
+  :global(#about .info-label::before) {
+    content: none !important;
+    display: none !important;
+  }
+
+  :global(#about .about-grid) {
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+    align-items: start;
+  }
+
+  .dr-about-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  :global(#about .info-panel .dr-about-row) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 0.85rem;
+    align-items: start;
+    min-width: 0;
+    padding: 0 0 1rem 0;
+    min-height: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  :global(#about .info-panel .dr-about-row:last-child) {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .dr-about-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #0f4c5c;
+    border: 1px solid rgba(14, 116, 144, 0.22);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(13, 148, 136, 0.08) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .dr-about-icon--accent {
+    color: #0369a1;
+    border-color: rgba(2, 132, 199, 0.3);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.08) 100%);
+  }
+
+  .dr-about-row:hover .dr-about-icon {
+    transform: translateY(-1px) scale(1.03);
+    border-color: rgba(14, 116, 144, 0.42);
+  }
+
+  :global(:root[data-theme='dark']) .dr-about-icon {
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.24);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(45, 212, 191, 0.09) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  :global(:root[data-theme='dark']) .dr-about-icon--accent {
+    color: #bae6fd;
+    border-color: rgba(125, 211, 252, 0.34);
+  }
+
+  .dr-about-row__body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .dr-about-row__body :global(.info-label),
+  .dr-about-row__body :global(.info-value),
+  .dr-about-row__body :global(.cv-note) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .dr-about-row__body :global(.info-value) {
+    line-height: 1.5;
+  }
+
+  .dr-cv-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .dr-cv-meta {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .dr-cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .dr-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition:
+      transform var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast),
+      color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-cv-btn--compact {
+    min-height: 40px;
+    padding: 0.45rem 0.82rem;
+    font-size: 0.82rem;
+  }
+
+  .dr-cv-btn:active {
+    transform: scale(0.98);
+  }
+
+  .dr-cv-btn:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  .dr-cv-btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border: 1px solid var(--color-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dr-cv-btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .dr-cv-btn--secondary {
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text-heading);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .dr-cv-btn--secondary:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  .dr-cv-ico {
+    flex: 0 0 auto;
+    display: block;
+  }
+
+  .dr-cv-ico--ok {
+    display: none;
+  }
+
+  .dr-cv-btn.is-downloaded {
+    background-color: var(--color-status-ok);
+    border-color: var(--color-status-ok);
+    color: #ffffff;
+  }
+
+  .dr-cv-btn.is-downloaded .dr-cv-ico--dl {
+    display: none;
+  }
+
+  .dr-cv-btn.is-downloaded .dr-cv-ico--ok {
+    display: block;
+  }
+
+  .dr-cv-status {
+    margin: 0;
+    min-height: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-status-ok);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .dr-cv-status:empty {
+    display: none;
+  }
+
+  /* Modal Pratinjau CV */
+  .dr-cv-modal {
+    width: min(960px, calc(100vw - 1.5rem));
+    height: min(88dvh, 860px);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 18px;
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    box-shadow: 0 24px 64px rgba(2, 6, 23, 0.35);
+    overflow: hidden;
+  }
+
+  .dr-cv-modal:not([open]) {
+    display: none;
+  }
+
+  .dr-cv-modal::backdrop {
+    background-color: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .dr-cv-modal__shell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .dr-cv-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.9rem 1.05rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    flex-shrink: 0;
+  }
+
+  .dr-cv-modal__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-width: 0;
+  }
+
+  .dr-cv-modal__titles {
+    min-width: 0;
+  }
+
+  .dr-cv-modal__title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-heading);
+    overflow-wrap: break-word;
+  }
+
+  .dr-cv-modal__sub {
+    margin: 0.12rem 0 0;
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+
+  .dr-cv-modal__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .dr-cv-modal__close {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text-heading);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .dr-cv-modal__close:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-accent);
+  }
+
+  .dr-cv-modal__close:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  .dr-cv-modal__mobile-tip {
+    display: none;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #0f4c5c;
+    background-color: rgba(14, 165, 233, 0.08);
+    border-bottom: 1px solid rgba(14, 116, 144, 0.18);
+    flex-shrink: 0;
+  }
+
+  :global(:root[data-theme='dark']) .dr-cv-modal__mobile-tip {
+    color: #bae6fd;
+    background-color: rgba(56, 189, 248, 0.1);
+    border-bottom-color: rgba(125, 211, 252, 0.22);
+  }
+
+  .dr-cv-modal__viewer {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 220px;
+    background-color: var(--color-surface-subtle);
+  }
+
+  .dr-cv-modal__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-subtle);
+    z-index: 2;
+  }
+
+  .dr-cv-modal__loading[hidden] {
+    display: none;
+  }
+
+  .dr-cv-spinner {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2.5px solid var(--color-border-strong);
+    border-top-color: var(--color-accent);
+    animation: dr-cv-spin 0.8s linear infinite;
+  }
+
+  @keyframes dr-cv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .dr-cv-modal__frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background-color: #ffffff;
+  }
+
+  .dr-cv-modal__footer {
+    padding: 0.55rem 1rem;
+    font-size: 0.74rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    flex-shrink: 0;
+  }
+
+  /* Responsif Tablet & Mobile */
+  @media (max-width: 900px) {
+    :global(#about .about-grid) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dr-cv-modal__mobile-tip {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dr-cv-modal {
+      width: calc(100vw - 0.75rem);
+      height: 90dvh;
+      border-radius: 14px;
+    }
+
+    .dr-cv-modal__header {
+      flex-wrap: wrap;
+      padding: 0.75rem 0.85rem;
+      gap: 0.65rem;
+    }
+
+    .dr-cv-modal__brand {
+      flex: 1 1 calc(100% - 52px);
+    }
+
+    .dr-cv-modal__tools {
+      width: 100%;
+      flex-wrap: wrap;
+      position: static;
+    }
+
+    .dr-cv-modal__tools .dr-cv-btn {
+      flex: 1 1 calc(50% - 0.3rem);
+      min-height: 44px;
+    }
+
+    .dr-cv-modal__close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 40px;
+      height: 40px;
+    }
+
+    .dr-cv-modal__shell {
+      position: relative;
+    }
+
+    .dr-cv-modal__footer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    :global(#about .info-panel .dr-about-row) {
+      grid-template-columns: 36px minmax(0, 1fr);
+      column-gap: 0.7rem;
+      padding-bottom: 0.9rem;
+    }
+
+    .dr-about-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .dr-cv-actions .dr-cv-btn {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dr-about-icon,
+    .dr-cv-btn,
+    .dr-cv-modal__close {
+      transition: none;
+    }
+
+    .dr-about-row:hover .dr-about-icon,
+    .dr-cv-btn:hover {
+      transform: none;
+    }
+
+    .dr-cv-spinner {
+      animation: none;
+    }
+  }
+</style>

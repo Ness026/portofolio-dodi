@@ -3,6 +3,7 @@ import { profileData } from '@/data/profile';
 
 const hasRealPhoto =
   !profileData.profileImage.isPlaceholder && Boolean(profileData.profileImage.src);
+const cvDownloadName = 'CV-Dodi-Rohaedi.pdf';
 ---
 
 <section id="home" class="dr-hero">
@@ -18,7 +19,13 @@ const hasRealPhoto =
             {profileData.availabilityLabel.id}
           </span>
         </span>
-        <span class="dr-eyebrow-label" data-i18n="hero.eyebrow">Portofolio</span>
+        <span class="dr-eyebrow-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="7" rx="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <span data-i18n="hero.eyebrow">Portofolio</span>
+        </span>
       </div>
 
       <h1 class="dr-hero__title">{profileData.fullName}</h1>
@@ -64,20 +71,107 @@ const hasRealPhoto =
         </a>
       </div>
 
+      {profileData.cv.available && (
+        <div class="dr-hero__cv-bar" role="group" aria-label="Akses cepat CV">
+          <span class="dr-hero__cv-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+            </svg>
+            <span data-lang-id="CV (PDF · A4)" data-lang-en="Resume (PDF · A4)">
+              CV (PDF · A4)
+            </span>
+          </span>
+
+          <div class="dr-hero__cv-btns">
+            <button
+              type="button"
+              class="dr-cv-pill"
+              data-cv-preview-open
+              data-cv-src={profileData.cv.filePath}
+              aria-haspopup="dialog"
+              aria-controls="dr-cv-modal"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span data-lang-id="Preview CV" data-lang-en="Preview CV">
+                Preview CV
+              </span>
+            </button>
+
+            <a
+              href={profileData.cv.filePath}
+              download={cvDownloadName}
+              class="dr-cv-pill dr-cv-pill--download"
+              data-cv-download
+            >
+              <svg class="dr-pill-ico-dl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <svg class="dr-pill-ico-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span
+                data-cv-dl-label
+                data-lang-id="Unduh CV"
+                data-lang-en="Download CV"
+              >
+                Unduh CV
+              </span>
+            </a>
+          </div>
+        </div>
+      )}
+
       <dl class="dr-hero__meta">
         <div class="dr-meta-item">
-          <dt data-lang-id="Nama" data-lang-en="Name">Nama</dt>
-          <dd>{profileData.fullName}</dd>
+          <span class="dr-meta-item__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <div class="dr-meta-item__text">
+            <dt data-lang-id="Nama" data-lang-en="Name">Nama</dt>
+            <dd>{profileData.fullName}</dd>
+          </div>
         </div>
+
         <div class="dr-meta-item">
-          <dt data-lang-id="Alias" data-lang-en="Alias">Alias</dt>
-          <dd>{profileData.creativeAlias}</dd>
+          <span class="dr-meta-item__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+            </svg>
+          </span>
+          <div class="dr-meta-item__text">
+            <dt data-lang-id="Alias" data-lang-en="Alias">Alias</dt>
+            <dd>{profileData.creativeAlias}</dd>
+          </div>
         </div>
+
         <div class="dr-meta-item">
-          <dt data-lang-id="Domisili" data-lang-en="Based in">Domisili</dt>
-          <dd data-lang-id="Karawang, Jawa Barat" data-lang-en="Karawang, West Java">
-            Karawang, Jawa Barat
-          </dd>
+          <span class="dr-meta-item__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <div class="dr-meta-item__text">
+            <dt data-lang-id="Domisili" data-lang-en="Based in">Domisili</dt>
+            <dd
+              data-lang-id={profileData.locationLabel.id}
+              data-lang-en={profileData.locationLabel.en}
+            >
+              {profileData.locationLabel.id}
+            </dd>
+          </div>
         </div>
       </dl>
     </div>
@@ -174,11 +268,16 @@ const hasRealPhoto =
     align-items: center;
   }
 
+  .dr-hero__content,
+  .dr-hero__visual {
+    min-width: 0;
+  }
+
   .dr-hero__eyebrow {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     margin-bottom: 0.95rem;
   }
 
@@ -186,13 +285,16 @@ const hasRealPhoto =
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.3rem 0.78rem;
+    max-width: 100%;
+    padding: 0.34rem 0.78rem;
     border-radius: 999px;
     background-color: var(--color-status-ok-bg);
     border: 1px solid var(--color-status-ok-border);
     color: var(--color-status-ok);
     font-size: 0.78rem;
     font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: break-word;
   }
 
   .dr-status-badge__dot {
@@ -205,11 +307,20 @@ const hasRealPhoto =
   }
 
   .dr-eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--color-text-muted);
+    line-height: 1.3;
+  }
+
+  .dr-eyebrow-label svg {
+    flex-shrink: 0;
+    opacity: 0.85;
   }
 
   .dr-hero__title {
@@ -219,6 +330,7 @@ const hasRealPhoto =
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--color-text-heading);
+    overflow-wrap: break-word;
   }
 
   .dr-hero__role {
@@ -227,6 +339,7 @@ const hasRealPhoto =
     font-weight: 500;
     color: var(--color-text-muted);
     letter-spacing: -0.01em;
+    overflow-wrap: break-word;
   }
 
   .dr-hero__headline {
@@ -237,6 +350,7 @@ const hasRealPhoto =
     line-height: 1.38;
     letter-spacing: -0.015em;
     color: var(--color-text-heading);
+    overflow-wrap: break-word;
   }
 
   .dr-hero__summary {
@@ -245,6 +359,7 @@ const hasRealPhoto =
     font-size: clamp(0.92rem, 1.02vw, 0.98rem);
     color: var(--color-text-muted);
     line-height: 1.65;
+    overflow-wrap: break-word;
   }
 
   .dr-hero__actions {
@@ -260,12 +375,18 @@ const hasRealPhoto =
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding: 0 1.25rem;
+    padding: 0.55rem 1.2rem;
     border-radius: 10px;
     font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
     text-decoration: none;
     cursor: pointer;
+    max-width: 100%;
+    box-sizing: border-box;
     transition:
       transform var(--transition-fast),
       background-color var(--transition-fast),
@@ -274,8 +395,17 @@ const hasRealPhoto =
     -webkit-tap-highlight-color: transparent;
   }
 
+  .dr-btn svg {
+    flex-shrink: 0;
+  }
+
   .dr-btn:active {
     transform: translateY(0) scale(0.985);
+  }
+
+  .dr-btn:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
   }
 
   .dr-btn--primary {
@@ -310,31 +440,184 @@ const hasRealPhoto =
     transform: translateY(-1.5px);
   }
 
+  /* Baris Akses Cepat CV (Sekunder — patuh hierarki visual & Hukum Hick) */
+  .dr-hero__cv-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+    margin-top: 0.9rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-subtle);
+    max-width: fit-content;
+  }
+
+  .dr-hero__cv-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding-inline: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+    line-height: 1.3;
+  }
+
+  .dr-hero__cv-tag svg {
+    flex-shrink: 0;
+    color: #0284c7;
+  }
+
+  :global(:root[data-theme='dark']) .dr-hero__cv-tag svg {
+    color: #7dd3fc;
+  }
+
+  .dr-hero__cv-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .dr-cv-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    min-height: 38px;
+    padding: 0.4rem 0.78rem;
+    border-radius: 9px;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: normal;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-cv-pill svg {
+    flex-shrink: 0;
+  }
+
+  .dr-cv-pill:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  .dr-cv-pill:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  .dr-cv-pill--download {
+    border-color: rgba(2, 132, 199, 0.35);
+    color: #0369a1;
+    background-color: rgba(14, 165, 233, 0.08);
+  }
+
+  :global(:root[data-theme='dark']) .dr-cv-pill--download {
+    border-color: rgba(125, 211, 252, 0.34);
+    color: #bae6fd;
+    background-color: rgba(56, 189, 248, 0.14);
+  }
+
+  .dr-pill-ico-ok {
+    display: none;
+  }
+
+  .dr-cv-pill.is-downloaded {
+    background-color: var(--color-status-ok);
+    border-color: var(--color-status-ok);
+    color: #ffffff;
+  }
+
+  .dr-cv-pill.is-downloaded .dr-pill-ico-dl {
+    display: none;
+  }
+
+  .dr-cv-pill.is-downloaded .dr-pill-ico-ok {
+    display: block;
+  }
+
+  /* Kartu Meta Hero dengan Ikon SVG */
   .dr-hero__meta {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
-    margin: 1.45rem 0 0;
-    padding-top: 1.05rem;
+    gap: 0.75rem;
+    margin: 1.35rem 0 0;
+    padding-top: 1.1rem;
     border-top: 1px solid var(--color-border);
   }
 
+  .dr-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .dr-meta-item__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #0f4c5c;
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 116, 144, 0.18);
+  }
+
+  :global(:root[data-theme='dark']) .dr-meta-item__icon {
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(125, 211, 252, 0.24);
+  }
+
+  .dr-meta-item__text {
+    min-width: 0;
+  }
+
   .dr-meta-item dt {
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-text-muted);
-    margin-bottom: 0.18rem;
+    margin-bottom: 0.12rem;
+    line-height: 1.25;
   }
 
   .dr-meta-item dd {
     margin: 0;
-    font-size: 0.89rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--color-text-heading);
+    line-height: 1.35;
+    overflow-wrap: break-word;
   }
 
+  /* Kartu Foto Profil */
   .dr-card {
     margin: 0;
     padding: 0.7rem;
@@ -477,23 +760,27 @@ const hasRealPhoto =
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.72rem 0.3rem 0.12rem;
+    min-width: 0;
   }
 
   .dr-card__identity {
     display: flex;
     flex-direction: column;
-    line-height: 1.24;
+    line-height: 1.28;
+    min-width: 0;
   }
 
   .dr-card__name {
     font-size: 0.89rem;
     font-weight: 700;
     color: var(--color-text-heading);
+    overflow-wrap: break-word;
   }
 
   .dr-card__sub {
     font-size: 0.73rem;
     color: var(--color-text-muted);
+    overflow-wrap: break-word;
   }
 
   .dr-card__loc {
@@ -504,6 +791,7 @@ const hasRealPhoto =
     font-weight: 500;
     color: var(--color-text-muted);
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   @media (max-width: 960px) {
@@ -518,6 +806,13 @@ const hasRealPhoto =
     }
   }
 
+  @media (max-width: 640px) {
+    .dr-hero__meta {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+
   @media (max-width: 540px) {
     .dr-hero__actions {
       flex-direction: column;
@@ -527,15 +822,36 @@ const hasRealPhoto =
       width: 100%;
     }
 
-    .dr-hero__meta {
+    .dr-hero__cv-bar {
+      width: 100%;
+      max-width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      box-sizing: border-box;
+    }
+
+    .dr-hero__cv-btns {
+      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.45rem;
+    }
+
+    .dr-cv-pill {
+      min-height: 44px;
+      padding: 0.45rem 0.6rem;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .dr-hero__cv-btns {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .dr-btn,
     .dr-btn__arrow,
+    .dr-cv-pill,
     .dr-card,
     .dr-card__img {
       transition: none;
@@ -543,6 +859,7 @@ const hasRealPhoto =
 
     .dr-btn--primary:hover,
     .dr-btn--secondary:hover,
+    .dr-cv-pill:hover,
     .dr-card:hover {
       transform: none;
     }

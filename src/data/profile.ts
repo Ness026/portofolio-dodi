@@ -50,8 +50,7 @@ export const profileData: ProfileData = {
     isPlaceholder: false,
   },
   cv: {
-    // Setelah CV PDF diletakkan di public/documents/dodi-rohaedi-cv.pdf, ubah available menjadi true.
-    available: false,
+    available: true,
     filePath: '/documents/dodi-rohaedi-cv.pdf',
     label: {
       id: 'Unduh CV (PDF)',
