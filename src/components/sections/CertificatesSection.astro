@@ -1,0 +1,60 @@
+---
+import { certificatesData } from '@/data/certificates';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+
+const visibleCertificates = certificatesData.filter((cert) => !cert.isPlaceholder);
+---
+
+{visibleCertificates.length > 0 && (
+  <section id="certificates" class="section" aria-labelledby="certificates-heading">
+    <div class="container">
+      <SectionHeading
+        id="certificates-heading"
+        eyebrowKey="certificates.eyebrow"
+        eyebrowId="Sertifikasi"
+        eyebrowEn="Credentials"
+        titleKey="certificates.title"
+        titleId="Sertifikat"
+        titleEn="Certificates"
+        subtitleKey="certificates.subtitle"
+        subtitleId="Pelatihan dan sertifikat resmi yang telah selesai diikuti."
+        subtitleEn="Completed courses and verified certificates."
+      />
+
+      <div class="cards-grid-2">
+        {visibleCertificates.map((cert) => (
+          <article class="record-card">
+            <div class="record-top">
+              <span class="record-icon">
+                <Icon name="award" size={16} />
+                <span data-lang-id={cert.issueDate.id} data-lang-en={cert.issueDate.en}>
+                  {cert.issueDate.id}
+                </span>
+              </span>
+            </div>
+
+            <h3 class="record-title" data-lang-id={cert.title.id} data-lang-en={cert.title.en}>
+              {cert.title.id}
+            </h3>
+            <p class="record-meta" data-lang-id={cert.issuer.id} data-lang-en={cert.issuer.en}>
+              {cert.issuer.id}
+            </p>
+
+            {cert.verificationUrl && (
+              <div>
+                <ExternalLink href={cert.verificationUrl} class="btn btn-ghost btn-sm">
+                  <span data-lang-id="Verifikasi Sertifikat" data-lang-en="Verify Credential">
+                    Verifikasi Sertifikat
+                  </span>
+                  <Icon name="arrow-up-right" size={14} />
+                </ExternalLink>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

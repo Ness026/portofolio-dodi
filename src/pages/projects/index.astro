@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectsSection from '@/components/sections/ProjectsSection.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title="Daftar Proyek — Dodi Rohaedi"
+  description="Arsip studi kasus proyek web independen yang dikembangkan oleh Dodi Rohaedi."
+>
+  <section class="case-hero">
+    <div class="container">
+      <a href="/" class="breadcrumb-link">
+        <Icon name="chevron-left" size={16} />
+        <span data-lang-id="Kembali ke Beranda" data-lang-en="Back to Home">Kembali ke Beranda</span>
+      </a>
+      <h1 class="case-title" data-lang-id="Arsip Proyek" data-lang-en="Projects Archive">
+        Arsip Proyek
+      </h1>
+      <p
+        class="case-lead"
+        data-lang-id="Kumpulan proyek digital independen dengan cakupan tujuan, kontribusi nyata, dan tautan situs langsung."
+        data-lang-en="A collection of independent digital projects highlighting objectives, real contributions, and live website links."
+      >
+        Kumpulan proyek digital independen dengan cakupan tujuan, kontribusi nyata, dan tautan situs langsung.
+      </p>
+    </div>
+  </section>
+
+  <ProjectsSection showArchiveLink={false} />
+</BaseLayout>

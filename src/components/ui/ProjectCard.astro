@@ -1,0 +1,416 @@
+---
+import type { ProjectItem } from '@/types/portfolio';
+import Icon from '@/components/ui/Icon.astro';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+
+interface Props {
+  project: ProjectItem;
+  index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const showRealPreview = !project.previewImage.isPlaceholder && Boolean(project.previewImage.src);
+const isMobilePreview = project.slug === 'seserahan-by-kalandra';
+const displayUrl = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<article
+  class="project-card dr-reveal"
+  data-project-category={project.categoryKey}
+  data-reveal
+  data-reveal-delay={String(Math.min(index * 70, 210))}
+>
+  <div class="project-media">
+    {showRealPreview && isMobilePreview ? (
+      <a
+        href={`/projects/${project.slug}`}
+        class="project-frame project-frame--mobile"
+        aria-label={`Lihat detail proyek ${project.title}`}
+      >
+        <div class="project-mobile-showcase">
+          <div class="phone-mockup">
+            <span class="phone-mockup__notch" aria-hidden="true"></span>
+            <div class="phone-mockup__screen">
+              <img
+                src={project.previewImage.src}
+                alt={project.previewImage.alt.id}
+                data-lang-alt-id={project.previewImage.alt.id}
+                data-lang-alt-en={project.previewImage.alt.en}
+                class="phone-mockup__img"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="phone-showcase-copy" aria-hidden="true">
+            <span class="phone-showcase-chip">Mobile View</span>
+            <p class="phone-showcase-title">
+              SESERAHAN<br /><em>by Kalandra</em>
+            </p>
+            <p
+              class="phone-showcase-meta"
+              data-lang-id="Sewa Box & Jasa Hias"
+              data-lang-en="Box Rental & Styling"
+            >
+              Sewa Box & Jasa Hias
+            </p>
+            <span class="phone-showcase-loc">Banyusari, Karawang</span>
+          </div>
+        </div>
+      </a>
+    ) : showRealPreview ? (
+      <a
+        href={`/projects/${project.slug}`}
+        class:list={['project-frame', `project-frame--${project.slug}`]}
+        aria-label={`Lihat detail proyek ${project.title}`}
+      >
+        <div class="project-frame__bar" aria-hidden="true">
+          <span class="project-frame__dots">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="project-frame__url">{displayUrl}</span>
+        </div>
+
+        <div class="project-frame__viewport">
+          <img
+            src={project.previewImage.src}
+            alt={project.previewImage.alt.id}
+            data-lang-alt-id={project.previewImage.alt.id}
+            data-lang-alt-en={project.previewImage.alt.en}
+            class="project-frame__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </a>
+    ) : (
+      <div class:list={['project-frame', 'project-visual', `project-visual--${project.slug}`]} aria-hidden="true">
+        <div class="project-frame__bar">
+          <span class="project-frame__dots">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="project-frame__url">{displayUrl}</span>
+        </div>
+        <div class="project-visual__body">
+          <strong class="project-visual__name">{project.title}</strong>
+          <span class="project-visual__meta">{project.categoryLabel.id}</span>
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="project-body">
+    <div class="project-meta-top">
+      <span class="project-index">PROJECT {project.indexLabel}</span>
+      <span class="project-year">{project.yearLabel}</span>
+    </div>
+
+    <h3 class="project-title">{project.title}</h3>
+    <p
+      class="project-category-label"
+      data-lang-id={project.categoryLabel.id}
+      data-lang-en={project.categoryLabel.en}
+    >
+      {project.categoryLabel.id}
+    </p>
+
+    <p
+      class="project-desc"
+      data-lang-id={project.shortDescription.id}
+      data-lang-en={project.shortDescription.en}
+    >
+      {project.shortDescription.id}
+    </p>
+
+    <ul class="project-tags">
+      {project.technologies.confirmed.slice(0, 3).map((tech) => (
+        <li data-lang-id={tech.id} data-lang-en={tech.en}>{tech.id}</li>
+      ))}
+    </ul>
+
+    <div class="project-actions">
+      <a href={`/projects/${project.slug}`} class="btn btn-primary btn-sm">
+        <span data-i18n="projects.viewCase">Lihat Detail</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+      <ExternalLink href={project.liveUrl} class="btn btn-secondary btn-sm">
+        <span data-i18n="projects.visitLive">Buka Situs</span>
+        <Icon name="arrow-up-right" size={14} />
+      </ExternalLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition:
+      transform var(--transition-base),
+      box-shadow var(--transition-base),
+      border-color var(--transition-base);
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .project-media {
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  /* Tinggi seragam 16:10 untuk ketiga kartu */
+  .project-frame {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    background-color: var(--color-surface-subtle);
+    transition: border-color var(--transition-fast);
+  }
+
+  .project-card:hover .project-frame {
+    border-color: var(--color-border-strong);
+  }
+
+  .project-frame:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Frame Desktop (AMBANIMESQD & LYTHNESS) */
+  .project-frame__bar {
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.65rem;
+    background-color: var(--color-surface-subtle);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-frame__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .project-frame__dots i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-border-strong);
+  }
+
+  .project-frame__url {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .project-frame__viewport {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--color-surface-subtle);
+  }
+
+  .project-frame--ambanimesqd .project-frame__viewport {
+    background-color: #120f0b;
+  }
+
+  .project-frame--lythness .project-frame__viewport {
+    background-color: #1a130c;
+  }
+
+  .project-card .project-frame__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Showcase Phone Mockup (Seserahan by Kalandra) */
+  .project-mobile-showcase {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2vw, 1.15rem);
+    padding: 0.6rem 0.9rem;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 82% 20%, rgba(168, 92, 92, 0.14), transparent 52%),
+      linear-gradient(145deg, #fcf6ef 0%, #efe0d1 100%);
+  }
+
+  .phone-mockup {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    padding: 5px;
+    border-radius: 16px;
+    background-color: #2f1a20;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 22px rgba(47, 26, 32, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .phone-mockup__notch {
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.28);
+    margin: 1px 0 4px;
+    flex-shrink: 0;
+  }
+
+  .phone-mockup__screen {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: #f7f0e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .phone-mockup__img {
+    display: block;
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    max-width: 132px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .phone-showcase-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    color: #351f26;
+  }
+
+  .phone-showcase-chip {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6b343e;
+    background-color: rgba(107, 52, 62, 0.1);
+    border: 1px solid rgba(107, 52, 62, 0.2);
+  }
+
+  .phone-showcase-title {
+    margin: 0.1rem 0 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(0.84rem, 1.15vw, 1rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #2c171d;
+  }
+
+  .phone-showcase-title em {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.88em;
+    color: #7d4745;
+  }
+
+  .phone-showcase-meta {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #5c403e;
+  }
+
+  .phone-showcase-loc {
+    font-size: 0.66rem;
+    color: #826661;
+  }
+
+  .project-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-actions {
+    margin-top: auto;
+  }
+
+  .project-visual__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .project-visual__name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-text-heading);
+  }
+
+  .project-visual__meta {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-frame {
+      transition: none;
+    }
+
+    .project-card:hover {
+      transform: none;
+    }
+  }
+</style>

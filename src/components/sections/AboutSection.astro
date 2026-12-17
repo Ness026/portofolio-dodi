@@ -1,0 +1,71 @@
+---
+import { profileData } from '@/data/profile';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="about" class="section section-alt" aria-labelledby="about-heading">
+  <div class="container">
+    <SectionHeading
+      id="about-heading"
+      eyebrowKey="about.eyebrow"
+      eyebrowId="Perkenalan"
+      eyebrowEn="Introduction"
+      titleKey="about.title"
+      titleId="Tentang Saya"
+      titleEn="About Me"
+    />
+
+    <div class="about-grid">
+      <div class="about-prose">
+        {profileData.aboutParagraphs.map((paragraph) => (
+          <p data-lang-id={paragraph.id} data-lang-en={paragraph.en}>
+            {paragraph.id}
+          </p>
+        ))}
+      </div>
+
+      <aside class="info-panel" aria-label="Ringkasan identitas">
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Nama Lengkap" data-lang-en="Full Name">Nama Lengkap</span>
+          <span class="info-value">{profileData.fullName}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Status / Fokus" data-lang-en="Status / Focus">Status / Fokus</span>
+          <span class="info-value" data-lang-id={profileData.headline.id} data-lang-en={profileData.headline.en}>{profileData.headline.id}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Lokasi" data-lang-en="Location">Lokasi</span>
+          <span
+            class="info-value"
+            data-lang-id={profileData.locationLabel.id}
+            data-lang-en={profileData.locationLabel.en}
+          >
+            {profileData.locationLabel.id}
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Curriculum Vitae (CV)" data-lang-en="Curriculum Vitae (CV)">
+            Curriculum Vitae (CV)
+          </span>
+          {profileData.cv.available ? (
+            <a href={profileData.cv.filePath} download class="btn btn-primary btn-sm">
+              <Icon name="download" size={14} />
+              <span data-lang-id={profileData.cv.label.id} data-lang-en={profileData.cv.label.en}>
+                {profileData.cv.label.id}
+              </span>
+            </a>
+          ) : (
+            <p
+              class="cv-note"
+              data-lang-id={profileData.cv.unavailableNote.id}
+              data-lang-en={profileData.cv.unavailableNote.en}
+            >
+              {profileData.cv.unavailableNote.id}
+            </p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

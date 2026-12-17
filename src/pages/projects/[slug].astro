@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectShowcase from '@/components/ui/ProjectShowcase.astro';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PlaceholderBadge from '@/components/ui/PlaceholderBadge.astro';
+import { projectsData } from '@/data/projects';
+import type { ProjectItem } from '@/types/portfolio';
+
+export function getStaticPaths() {
+  return projectsData.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — Studi Kasus | Dodi Rohaedi`}
+  description={project.shortDescription.id}
+>
+  <article class="section case-hero">
+    <div class="container">
+      <a href="/projects/" class="breadcrumb-link">
+        <Icon name="chevron-left" size={16} />
+        <span data-lang-id="Kembali ke Arsip Proyek" data-lang-en="Back to Projects Archive">
+          Kembali ke Arsip Proyek
+        </span>
+      </a>
+
+      <div class="case-header-grid">
+        <div data-reveal>
+          <span class="eyebrow">PROJECT {project.indexLabel} · {project.yearLabel}</span>
+          <h1 class="case-title">{project.title}</h1>
+          <p class="case-lead" data-lang-id={project.overview.id} data-lang-en={project.overview.en}>
+            {project.overview.id}
+          </p>
+
+          <div class="hero-actions">
+            <ExternalLink href={project.liveUrl} class="btn btn-primary">
+              <span data-i18n="projects.visitLive">Kunjungi Situs</span>
+              <Icon name="arrow-up-right" size={16} />
+            </ExternalLink>
+            {project.previewImage.isPlaceholder && (
+              <PlaceholderBadge
+                labelId="Ganti dengan Tangkapan Layar Asli"
+                labelEn="Replace with Real Screenshot"
+              />
+            )}
+          </div>
+        </div>
+
+        <aside class="info-panel" aria-label="Metadata proyek">
+          <div class="info-row">
+            <span class="info-label" data-lang-id="Kategori" data-lang-en="Category">Kategori</span>
+            <span
+              class="info-value"
+              data-lang-id={project.categoryLabel.id}
+              data-lang-en={project.categoryLabel.en}
+            >
+              {project.categoryLabel.id}
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label" data-lang-id="Jenis Proyek" data-lang-en="Project Type">Jenis Proyek</span>
+            <span
+              class="info-value"
+              data-lang-id={project.projectTypeLabel.id}
+              data-lang-en={project.projectTypeLabel.en}
+            >
+              {project.projectTypeLabel.id}
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label" data-lang-id="Peran" data-lang-en="Role">Peran</span>
+            <span class="info-value" data-lang-id={project.roleLabel.id} data-lang-en={project.roleLabel.en}>
+              {project.roleLabel.id}
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label" data-lang-id="Periode" data-lang-en="Timeline">Periode</span>
+            <span class="info-value">{project.yearLabel}</span>
+          </div>
+        </aside>
+      </div>
+
+      <ProjectShowcase project={project} />
+
+      {project.credibilityNote && (
+        <p
+          class="case-note"
+          data-lang-id={project.credibilityNote.id}
+          data-lang-en={project.credibilityNote.en}
+        >
+          {project.credibilityNote.id}
+        </p>
+      )}
+    </div>
+  </article>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="case-grid">
+        <div class="case-card" data-reveal>
+          <h2 data-lang-id="Tujuan Proyek" data-lang-en="Project Objectives">Tujuan Proyek</h2>
+          <ul class="case-list">
+            {project.objectives.map((item) => (
+              <li data-lang-id={item.id} data-lang-en={item.en}>{item.id}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <h2 data-lang-id="Fitur & Cakupan" data-lang-en="Key Features">Fitur & Cakupan</h2>
+          <ul class="case-list">
+            {project.features.map((item) => (
+              <li data-lang-id={item.id} data-lang-en={item.en}>{item.id}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <h2 data-lang-id="Kontribusi Nyata" data-lang-en="Actual Contributions">Kontribusi Nyata</h2>
+          <ul class="case-list">
+            {project.contributions.map((item) => (
+              <li data-lang-id={item.id} data-lang-en={item.en}>{item.id}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <h2 data-lang-id="Area Implementasi & Catatan Teknis" data-lang-en="Implementation Areas">
+            Area Implementasi & Catatan Teknis
+          </h2>
+          <div class="case-tech-tags">
+            {project.technologies.confirmed.map((tech) => (
+              <span class="tag" data-lang-id={tech.id} data-lang-en={tech.en}>{tech.id}</span>
+            ))}
+          </div>
+          <p
+            class="cv-note"
+            data-lang-id={project.technologies.editableNote.id}
+            data-lang-en={project.technologies.editableNote.en}
+          >
+            {project.technologies.editableNote.id}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

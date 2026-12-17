@@ -1,0 +1,75 @@
+---
+import { experienceData } from '@/data/experience';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section id="experience" class="section" aria-labelledby="experience-heading">
+  <div class="container">
+    <SectionHeading
+      id="experience-heading"
+      eyebrowKey="experience.eyebrow"
+      eyebrowId="Rekam Jejak"
+      eyebrowEn="Track Record"
+      titleKey="experience.title"
+      titleId="Pengalaman"
+      titleEn="Experience"
+    />
+
+    <div class="timeline">
+      {experienceData.map((item) => (
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div class="timeline-head-copy">
+              <h3 class="timeline-role" data-lang-id={item.role.id} data-lang-en={item.role.en}>
+                {item.role.id}
+              </h3>
+              <p
+                class="timeline-org"
+                data-lang-id={item.organizationType.id}
+                data-lang-en={item.organizationType.en}
+              >
+                {item.organizationType.id}
+              </p>
+            </div>
+
+            <span class="timeline-period">
+              <svg
+                class="timeline-period-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span data-lang-id={item.period.id} data-lang-en={item.period.en}>
+                {item.period.id}
+              </span>
+            </span>
+          </div>
+
+          <p class="timeline-summary" data-lang-id={item.summary.id} data-lang-en={item.summary.en}>
+            {item.summary.id}
+          </p>
+
+          <p class="timeline-label" data-i18n="experience.respLabel">Tanggung Jawab Utama</p>
+          <ul class="timeline-list">
+            {item.responsibilities.map((resp) => (
+              <li data-lang-id={resp.id} data-lang-en={resp.en}>{resp.id}</li>
+            ))}
+          </ul>
+
+          <p class="timeline-note" data-lang-id={item.note.id} data-lang-en={item.note.en}>
+            {item.note.id}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

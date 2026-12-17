@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { profileData } from '@/data/profile';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title={`Kebijakan Privasi — ${profileData.fullName}`}
+  description="Kebijakan privasi portofolio statis Dodi Rohaedi: tanpa pelacakan analitik, tanpa pengumpulan data formulir di server."
+>
+  <section class="container prose-page">
+    <a href="/" class="breadcrumb-link">
+      <Icon name="chevron-left" size={16} />
+      <span>Kembali ke Beranda</span>
+    </a>
+
+    <h1>Kebijakan Privasi</h1>
+    <p>
+      Halaman ini menjelaskan secara transparan bagaimana website portofolio statis milik
+      <strong>{profileData.fullName}</strong> mengelola informasi pengunjung.
+    </p>
+
+    <h2>1. Tidak Ada Pengumpulan Data Pribadi atau Pelacakan</h2>
+    <ul>
+      <li>Website ini merupakan situs statis tanpa database dan tanpa backend penyimpanan pesan.</li>
+      <li>Tidak ada skrip analitik pihak ketiga, piksel iklan, maupun cookie pelacakan yang dipasang.</li>
+      <li>Seluruh tipografi menggunakan system font perangkat Anda sehingga tidak ada permintaan eksternal ke server penyedia font.</li>
+    </ul>
+
+    <h2>2. Penyimpanan Lokal Browser (localStorage)</h2>
+    <p>Website hanya menyimpan dua preferensi tampilan non-sensitif secara lokal di perangkat Anda:</p>
+    <ul>
+      <li><code>dr_theme</code> — pilihan tema tampilan (<code>light</code> atau <code>dark</code>).</li>
+      <li><code>dr_lang</code> — pilihan bahasa antarmuka (<code>id</code> atau <code>en</code>).</li>
+    </ul>
+    <p>Tidak ada token autentikasi, data pribadi, maupun informasi sensitif yang disimpan di browser.</p>
+
+    <h2>3. Penyusun Draf Pesan pada Bagian Kontak</h2>
+    <p>
+      Kolom draf pesan di bagian Kontak bekerja sepenuhnya di browser Anda untuk menyalin teks ke
+      clipboard atau membuka aplikasi email bawaan (<code>mailto:</code>) bila alamat email telah dikonfigurasi.
+      Website ini tidak mengirimkan isi pesan tersebut ke server mana pun. Apabila di kemudian hari
+      layanan formulir pihak ketiga (mis. Formspree atau endpoint serverless) ditambahkan, bagian ini
+      wajib diperbarui untuk menjelaskan layanan dan jenis data yang dikirimkan.
+    </p>
+
+    <h2>4. Tautan Eksternal</h2>
+    <p>
+      Situs ini menyertakan tautan menuju proyek eksternal yang dikelola terpisah. Setiap tautan eksternal
+      divalidasi agar hanya memakai protokol HTTPS dan dibuka pada tab baru dengan atribut
+      <code>rel="noopener noreferrer"</code>. Kebijakan privasi situs tujuan berlaku terpisah dari portofolio ini.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { profileData } from '@/data/profile';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-name">{profileData.fullName}</p>
+        <p class="footer-role">{profileData.roleTitle.id}</p>
+        <p
+          class="footer-quote"
+          data-lang-id={profileData.footerQuote.id}
+          data-lang-en={profileData.footerQuote.en}
+        >
+          {profileData.footerQuote.id}
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Tautan footer">
+        <a href="/projects/" data-i18n="footer.archiveLink">Daftar Proyek</a>
+        <a href="/privacy/" data-i18n="footer.privacyLink">Kebijakan Privasi</a>
+        <a href="/#contact" data-i18n="nav.contact">Kontak</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span data-current-year>{currentYear}</span> {profileData.fullName}. All rights reserved.
+      </p>
+      <p>Astro · TypeScript · Static Security-First Architecture</p>
+    </div>
+  </div>
+</footer>

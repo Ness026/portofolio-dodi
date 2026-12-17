@@ -1,0 +1,45 @@
+---
+import { skillsData } from '@/data/skills';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="skills" class="section section-alt" aria-labelledby="skills-heading">
+  <div class="container">
+    <SectionHeading
+      id="skills-heading"
+      eyebrowKey="skills.eyebrow"
+      eyebrowId="Kapabilitas Praktis"
+      eyebrowEn="Practical Capabilities"
+      titleKey="skills.title"
+      titleId="Keahlian Utama"
+      titleEn="Core Skills"
+      subtitleKey="skills.subtitle"
+      subtitleId="Disusun berdasarkan bidang praktik nyata tanpa skor persentase atau klaim keahlian yang tidak terverifikasi."
+      subtitleEn="Organized by hands-on domains without fabricated percentages or unverified proficiency ratings."
+    />
+
+    <div class="skills-grid">
+      {skillsData.map((group) => (
+        <article class="skill-card">
+          <div class="skill-header">
+            <span class="skill-icon-box">
+              <Icon name={group.icon} size={18} />
+            </span>
+            <h3 class="skill-title" data-lang-id={group.title.id} data-lang-en={group.title.en}>
+              {group.title.id}
+            </h3>
+          </div>
+          <ul class="skill-list">
+            {group.items.map((item) => (
+              <li>
+                <span class="skill-bullet" aria-hidden="true"></span>
+                <span data-lang-id={item.id} data-lang-en={item.en}>{item.id}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

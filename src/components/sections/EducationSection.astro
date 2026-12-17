@@ -1,0 +1,49 @@
+---
+import { educationData } from '@/data/education';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PlaceholderBadge from '@/components/ui/PlaceholderBadge.astro';
+---
+
+<section id="education" class="section section-alt" aria-labelledby="education-heading">
+  <div class="container">
+    <SectionHeading
+      id="education-heading"
+      eyebrowKey="education.eyebrow"
+      eyebrowId="Latar Akademik"
+      eyebrowEn="Academic Background"
+      titleKey="education.title"
+      titleId="Pendidikan"
+      titleEn="Education"
+      subtitleKey="education.subtitle"
+      subtitleId="Bagian ini siap diperbarui melalui src/data/education.ts dengan riwayat pendidikan resmi."
+      subtitleEn="Ready to be updated in src/data/education.ts with verified academic history."
+    />
+
+    <div class="cards-grid-2">
+      {educationData.map((entry) => (
+        <article class={`record-card ${entry.isPlaceholder ? 'record-card-placeholder' : ''}`}>
+          <div class="record-top">
+            <span class="record-icon">
+              <Icon name="graduation-cap" size={16} />
+              <span>{entry.startYear} — {entry.graduationYear}</span>
+            </span>
+            {entry.isPlaceholder && <PlaceholderBadge />}
+          </div>
+
+          <h3 class="record-title" data-lang-id={entry.institution.id} data-lang-en={entry.institution.en}>
+            {entry.institution.id}
+          </h3>
+          <p class="record-meta">
+            <span data-lang-id={entry.degree.id} data-lang-en={entry.degree.en}>{entry.degree.id}</span>
+            {' · '}
+            <span data-lang-id={entry.major.id} data-lang-en={entry.major.en}>{entry.major.id}</span>
+          </p>
+          <p class="record-meta" data-lang-id={entry.description.id} data-lang-en={entry.description.en}>
+            {entry.description.id}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

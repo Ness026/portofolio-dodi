@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-label="Placeholder foto profil Dodi Rohaedi">
+  <rect width="640" height="760" fill="#DCE5EF" />
+  <rect x="28" y="28" width="584" height="704" fill="#F3F5F7" stroke="#8793A1" stroke-width="2" stroke-dasharray="8 8" />
+  <circle cx="320" cy="276" r="96" fill="#DCE5EF" stroke="#17263B" stroke-width="3" />
+  <path d="M168 548 C168 456 236 402 320 402 C404 402 472 456 472 548" fill="#DCE5EF" stroke="#17263B" stroke-width="3" />
+  <rect x="148" y="596" width="344" height="72" rx="6" fill="#17263B" />
+  <text x="320" y="628" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#F3F5F7">FOTO PROFIL RESMI</text>
+  <text x="320" y="652" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#DCE5EF">Ganti di public/images/profile/</text>
+</svg>

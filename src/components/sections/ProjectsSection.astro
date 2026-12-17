@@ -1,0 +1,65 @@
+---
+import { projectsData } from '@/data/projects';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  showArchiveLink?: boolean;
+}
+
+const { showArchiveLink = true } = Astro.props;
+
+const filters = [
+  { key: 'all', i18n: 'projects.filterAll', label: 'Semua' },
+  { key: 'community', i18n: 'projects.filterCommunity', label: 'Platform Komunitas' },
+  { key: 'business', i18n: 'projects.filterBusiness', label: 'Website Bisnis' },
+  { key: 'personal', i18n: 'projects.filterPersonal', label: 'Personal Branding' },
+] as const;
+---
+
+<section id="projects" class="section" aria-labelledby="projects-heading">
+  <div class="container">
+    <SectionHeading
+      id="projects-heading"
+      eyebrowKey="projects.eyebrow"
+      eyebrowId="Studi Kasus Terpilih"
+      eyebrowEn="Selected Case Studies"
+      titleKey="projects.title"
+      titleId="Proyek Unggulan"
+      titleEn="Featured Projects"
+      subtitleKey="projects.subtitle"
+      subtitleId="Tiga situs web nyata yang dibangun sebagai inisiatif independen — disajikan secara objektif tanpa metrik rekaan."
+      subtitleEn="Three real websites built as independent initiatives — presented objectively without fabricated metrics."
+    />
+
+    <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+      {filters.map((filter, idx) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-project-filter={filter.key}
+          data-i18n={filter.i18n}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="projects-grid">
+      {projectsData.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+    {showArchiveLink && (
+      <div class="projects-archive-row">
+        <a href="/projects/" class="btn btn-ghost btn-sm">
+          <span data-i18n="projects.viewAll">Arsip Proyek Lengkap</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    )}
+  </div>
+</section>

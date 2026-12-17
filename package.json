@@ -1,0 +1,27 @@
+{
+  "name": "dodi-rohaedi-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website portofolio profesional Dodi Rohaedi (Digital Generalist) berbasis Astro dan TypeScript dengan arsitektur modular dan fondasi keamanan web.",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit:deps": "npm audit --omit=dev",
+    "verify": "astro check && astro build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

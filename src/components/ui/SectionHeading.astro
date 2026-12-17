@@ -1,0 +1,46 @@
+---
+interface Props {
+  id: string;
+  eyebrowId: string;
+  eyebrowEn: string;
+  titleId: string;
+  titleEn: string;
+  subtitleId?: string;
+  subtitleEn?: string;
+  eyebrowKey?: string;
+  titleKey?: string;
+  subtitleKey?: string;
+}
+
+const {
+  id,
+  eyebrowId,
+  eyebrowEn,
+  titleId,
+  titleEn,
+  subtitleId,
+  subtitleEn,
+  eyebrowKey,
+  titleKey,
+  subtitleKey,
+} = Astro.props;
+---
+
+<div class="section-header">
+  <span class="eyebrow" data-i18n={eyebrowKey} data-lang-id={eyebrowId} data-lang-en={eyebrowEn}>
+    {eyebrowId}
+  </span>
+  <h2 id={id} class="section-title" data-i18n={titleKey} data-lang-id={titleId} data-lang-en={titleEn}>
+    {titleId}
+  </h2>
+  {subtitleId && subtitleEn && (
+    <p
+      class="section-subtitle"
+      data-i18n={subtitleKey}
+      data-lang-id={subtitleId}
+      data-lang-en={subtitleEn}
+    >
+      {subtitleId}
+    </p>
+  )}
+</div>

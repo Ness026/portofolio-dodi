@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title="404 — Halaman Tidak Ditemukan | Dodi Rohaedi"
+  description="Halaman yang Anda tuju tidak ditemukan pada portofolio Dodi Rohaedi."
+  noIndex={true}
+>
+  <section class="container error-box">
+    <p class="error-code">404</p>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>Alamat yang Anda buka mungkin telah dipindahkan atau tidak tersedia.</p>
+    <div class="error-actions">
+      <a href="/" class="btn btn-primary">
+        <Icon name="chevron-left" size={16} />
+        <span>Kembali ke Beranda</span>
+      </a>
+      <a href="/projects/" class="btn btn-secondary">
+        <span>Lihat Proyek</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,134 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['dr-theme-btn', className]}
+  data-theme-toggle
+  role="switch"
+  aria-checked="false"
+  aria-label="Ganti ke mode gelap"
+  title="Ganti ke mode gelap"
+>
+  <span class="dr-theme-track" aria-hidden="true">
+    <span class="dr-theme-thumb"></span>
+    <span class="dr-theme-icon dr-theme-icon--sun">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </span>
+    <span class="dr-theme-icon dr-theme-icon--moon">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </span>
+  </span>
+</button>
+
+<style>
+  .dr-theme-btn {
+    --thumb-x: 0px;
+    --thumb-scale: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 999px;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-theme-btn:active {
+    --thumb-scale: 0.94;
+  }
+
+  .dr-theme-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .dr-theme-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: 64px;
+    height: 34px;
+    padding: 3px;
+    border-radius: 999px;
+    background-color: var(--color-toggle-track);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: inset 0 1px 2px rgba(14, 23, 38, 0.08);
+    transition: border-color 180ms ease;
+  }
+
+  .dr-theme-btn:hover .dr-theme-track {
+    border-color: var(--color-text-muted);
+  }
+
+  .dr-theme-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 28px;
+    height: 26px;
+    border-radius: 999px;
+    background-color: var(--color-toggle-thumb);
+    box-shadow: 0 2px 5px rgba(14, 23, 38, 0.16);
+    transform: translateX(var(--thumb-x)) scale(var(--thumb-scale));
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global([data-theme='dark']) .dr-theme-btn {
+    --thumb-x: 28px;
+  }
+
+  :global([data-theme='dark']) .dr-theme-thumb {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .dr-theme-icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 200ms ease, transform 220ms ease;
+  }
+
+  .dr-theme-icon--sun {
+    color: var(--color-sun-active);
+  }
+
+  .dr-theme-icon--moon {
+    color: var(--color-icon-inactive);
+  }
+
+  :global([data-theme='dark']) .dr-theme-icon--sun {
+    color: var(--color-icon-inactive);
+    transform: scale(0.92);
+  }
+
+  :global([data-theme='dark']) .dr-theme-icon--moon {
+    color: var(--color-moon-active);
+    transform: scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dr-theme-track,
+    .dr-theme-thumb,
+    .dr-theme-icon {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,753 @@
+﻿===== src\types\portfolio.ts =====
+export type Language = 'id' | 'en';
+
+export interface LocalizedText {
+  readonly id: string;
+  readonly en: string;
+}
+
+export type ProjectCategoryKey = 'all' | 'community' | 'business' | 'personal';
+
+export type IconName =
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'award'
+  | 'bot'
+  | 'briefcase'
+  | 'check'
+  | 'chevron-left'
+  | 'code'
+  | 'copy'
+  | 'download'
+  | 'globe'
+  | 'graduation-cap'
+  | 'layout'
+  | 'mail'
+  | 'megaphone'
+  | 'menu'
+  | 'message-square'
+  | 'moon'
+  | 'palette'
+  | 'shield'
+  | 'sun'
+  | 'users'
+  | 'x';
+
+export interface ProfileData {
+  readonly fullName: string;
+  readonly creativeAlias: string;
+  readonly roleTitle: LocalizedText;
+  readonly headline: LocalizedText;
+  readonly heroTagline: LocalizedText;
+  readonly heroSummary: LocalizedText;
+  readonly aboutParagraphs: readonly LocalizedText[];
+  readonly locationLabel: LocalizedText;
+  readonly availabilityLabel: LocalizedText;
+  readonly profileImage: {
+    readonly src: string;
+    readonly alt: LocalizedText;
+    readonly isPlaceholder: boolean;
+  };
+  readonly cv: {
+    readonly available: boolean;
+    readonly filePath: string;
+    readonly label: LocalizedText;
+    readonly unavailableNote: LocalizedText;
+  };
+  readonly footerQuote: LocalizedText;
+  readonly siteMeta: {
+    readonly defaultTitle: LocalizedText;
+    readonly defaultDescription: LocalizedText;
+    readonly ogImagePath: string;
+  };
+}
+
+export interface ProjectItem {
+  readonly slug: string;
+  readonly indexLabel: string;
+  readonly title: string;
+  readonly categoryKey: Exclude<ProjectCategoryKey, 'all'>;
+  readonly categoryLabel: LocalizedText;
+  readonly yearLabel: string;
+  readonly roleLabel: LocalizedText;
+  readonly projectTypeLabel: LocalizedText;
+  readonly liveUrl: string;
+  readonly previewImage: {
+    readonly src: string;
+    readonly alt: LocalizedText;
+    readonly isPlaceholder: boolean;
+  };
+  readonly shortDescription: LocalizedText;
+  readonly overview: LocalizedText;
+  readonly objectives: readonly LocalizedText[];
+  readonly features: readonly LocalizedText[];
+  readonly contributions: readonly LocalizedText[];
+  readonly technologies: {
+    readonly confirmed: readonly LocalizedText[];
+    readonly editableNote: LocalizedText;
+  };
+  readonly credibilityNote?: LocalizedText;
+}
+
+export interface SkillGroup {
+  readonly id: string;
+  readonly icon: IconName;
+  readonly title: LocalizedText;
+  readonly items: readonly LocalizedText[];
+}
+
+export interface ExperienceItem {
+  readonly id: string;
+  readonly role: LocalizedText;
+  readonly organizationType: LocalizedText;
+  readonly period: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly responsibilities: readonly LocalizedText[];
+  readonly note: LocalizedText;
+}
+
+export interface EducationItem {
+  readonly id: string;
+  readonly isPlaceholder: boolean;
+  readonly institution: LocalizedText;
+  readonly degree: LocalizedText;
+  readonly major: LocalizedText;
+  readonly startYear: string;
+  readonly graduationYear: string;
+  readonly description: LocalizedText;
+}
+
+export interface CertificateItem {
+  readonly id: string;
+  readonly isPlaceholder: boolean;
+  readonly title: LocalizedText;
+  readonly issuer: LocalizedText;
+  readonly issueDate: LocalizedText;
+  readonly imageSrc?: string;
+  readonly verificationUrl?: string;
+}
+
+export interface ContactChannel {
+  readonly id: string;
+  readonly icon: IconName;
+  readonly label: string;
+  readonly value: string;
+  readonly href?: string;
+  readonly isPlaceholder: boolean;
+  readonly note: LocalizedText;
+}
+
+
+===== src\data\skills.ts =====
+import type { SkillGroup } from '@/types/portfolio';
+
+/**
+ * Daftar kapabilitas berdasarkan pengalaman praktis.
+ * Tanpa persentase atau skor kemahiran rekaan agar tetap jujur dan kredibel bagi perekrut.
+ */
+export const skillsData: readonly SkillGroup[] = [
+  {
+    id: 'web-development',
+    icon: 'code',
+    title: { id: 'Pengembangan Web', en: 'Web Development' },
+    items: [
+      { id: 'Pengembangan Website', en: 'Website Development' },
+      { id: 'Desain Web Responsif', en: 'Responsive Web Design' },
+      { id: 'Pengembangan Frontend', en: 'Frontend Development' },
+      { id: 'Deployment Website', en: 'Website Deployment' },
+    ],
+  },
+  {
+    id: 'graphic-design',
+    icon: 'palette',
+    title: { id: 'Desain Grafis', en: 'Graphic Design' },
+    items: [
+      { id: 'Desain Poster', en: 'Poster Design' },
+      { id: 'Komposisi Visual', en: 'Visual Composition' },
+      { id: 'Digital Branding', en: 'Digital Branding' },
+      { id: 'Materi Promosi', en: 'Promotional Materials' },
+    ],
+  },
+  {
+    id: 'digital-marketing',
+    icon: 'megaphone',
+    title: { id: 'Pemasaran Digital', en: 'Digital Marketing' },
+    items: [
+      { id: 'Promosi Media Sosial', en: 'Social Media Promotion' },
+      { id: 'Pembuatan Konten TikTok', en: 'TikTok Content Creation' },
+      { id: 'Strategi Konten Digital', en: 'Digital Content Strategy' },
+    ],
+  },
+  {
+    id: 'community-management',
+    icon: 'users',
+    title: { id: 'Manajemen Komunitas', en: 'Community Management' },
+    items: [
+      { id: 'Pengembangan Komunitas', en: 'Community Development' },
+      { id: 'Administrasi Discord', en: 'Discord Administration' },
+      { id: 'Interaksi & Keterlibatan Komunitas', en: 'Community Engagement' },
+    ],
+  },
+  {
+    id: 'bot-automation',
+    icon: 'bot',
+    title: { id: 'Pengembangan Bot & Otomasi', en: 'Bot Development & Automation' },
+    items: [
+      { id: 'Pengembangan Bot Discord', en: 'Discord Bot Development' },
+      { id: 'Otomasi Komunitas', en: 'Community Automation' },
+      { id: 'Pengembangan Fitur Bot', en: 'Bot Feature Development' },
+    ],
+  },
+];
+
+
+===== src\data\education.ts =====
+import type { EducationItem } from '@/types/portfolio';
+
+/**
+ * Data pendidikan (EDITABLE PLACEHOLDER).
+ * Ganti nilai placeholder di bawah dengan riwayat pendidikan resmi Anda.
+ * Jangan mengarang nama institusi, tahun lulus, atau pencapaian akademik.
+ */
+export const educationData: readonly EducationItem[] = [
+  {
+    id: 'education-entry-1',
+    isPlaceholder: true,
+    institution: {
+      id: '[Nama Institusi Pendidikan]',
+      en: '[Institution Name]',
+    },
+    degree: {
+      id: '[Jenjang Pendidikan / Gelar]',
+      en: '[Degree or Education Level]',
+    },
+    major: {
+      id: '[Jurusan / Program Studi]',
+      en: '[Major / Field of Study]',
+    },
+    startYear: 'YYYY',
+    graduationYear: 'YYYY',
+    description: {
+      id: 'Placeholder siap edit. Perbarui file src/data/education.ts dengan nama institusi, jenjang, jurusan, periode studi, dan ringkasan relevan yang sebenarnya.',
+      en: 'Editable placeholder. Update src/data/education.ts with your verified institution name, level, major, study period, and relevant description.',
+    },
+  },
+];
+
+
+===== src\data\experience.ts =====
+import type { ExperienceItem } from '@/types/portfolio';
+
+/**
+ * Riwayat pengalaman praktis.
+ * Pengalaman independen ditulis secara transparan tanpa menyiratkan status karyawan formal.
+ */
+export const experienceData: readonly ExperienceItem[] = [
+  {
+    id: 'independent-community-project',
+    role: {
+      id: 'Founder & Digital Operations',
+      en: 'Founder & Digital Operations',
+    },
+    organizationType: {
+      id: 'Proyek Komunitas Independen',
+      en: 'Independent Community Project',
+    },
+    period: {
+      id: '2025 — Sekarang',
+      en: '2025 — Present',
+    },
+    summary: {
+      id: 'Inisiatif independen yang mencakup pembangunan platform komunitas, operasional server, produksi materi visual, dan eksperimen otomasi digital.',
+      en: 'A self-initiated project encompassing community platform development, server operations, visual material production, and digital automation.',
+    },
+    responsibilities: [
+      {
+        id: 'Mendirikan dan mengelola komunitas daring secara terstruktur.',
+        en: 'Founded and managed an online community with structured guidelines.',
+      },
+      {
+        id: 'Merencanakan serta memelihara infrastruktur digital komunitas.',
+        en: 'Planned and maintained the digital community infrastructure.',
+      },
+      {
+        id: 'Mengembangkan dan merawat proyek website berbasis kebutuhan komunitas maupun bisnis.',
+        en: 'Developed and maintained website projects for community and business needs.',
+      },
+      {
+        id: 'Merancang materi visual, poster, dan publikasi promosi.',
+        en: 'Designed visual assets, posters, and promotional materials.',
+      },
+      {
+        id: 'Mengelola aktivitas promosi konten di media sosial.',
+        en: 'Managed content promotion activities across social media.',
+      },
+      {
+        id: 'Mengembangkan bot Discord serta alat bantu otomasi komunitas.',
+        en: 'Developed Discord bots and community automation utilities.',
+      },
+    ],
+    note: {
+      id: 'Catatan: pengalaman ini merupakan proyek mandiri/independen (bukan hubungan kerja formal perusahaan).',
+      en: 'Note: this entry reflects an independent, self-initiated project (not formal corporate employment).',
+    },
+  },
+];
+
+
+===== src\data\certificates.ts =====
+import type { CertificateItem } from '@/types/portfolio';
+
+/**
+ * Data sertifikat & lisensi (EDITABLE PLACEHOLDER).
+ * Hanya tambahkan sertifikat resmi yang benar-benar Anda miliki.
+ */
+export const certificatesData: readonly CertificateItem[] = [
+  {
+    id: 'certificate-slot-1',
+    isPlaceholder: true,
+    title: {
+      id: '[Judul Sertifikat]',
+      en: '[Certificate Title]',
+    },
+    issuer: {
+      id: '[Lembaga Penerbit]',
+      en: '[Issuing Institution]',
+    },
+    issueDate: {
+      id: '[Bulan Tahun Terbit]',
+      en: '[Issue Date]',
+    },
+  },
+  {
+    id: 'certificate-slot-2',
+    isPlaceholder: true,
+    title: {
+      id: '[Judul Sertifikat]',
+      en: '[Certificate Title]',
+    },
+    issuer: {
+      id: '[Lembaga Penerbit]',
+      en: '[Issuing Institution]',
+    },
+    issueDate: {
+      id: '[Bulan Tahun Terbit]',
+      en: '[Issue Date]',
+    },
+  },
+];
+
+
+===== src\data\projects.ts =====
+import type { ProjectItem } from '@/types/portfolio';
+
+/**
+ * Daftar proyek nyata untuk studi kasus portofolio.
+ * Prinsip kredibilitas:
+ * - Tidak ada metrik performa palsu atau testimoni rekaan.
+ * - Tidak mengklaim stack teknis yang belum diverifikasi.
+ * - Proyek komunitas diposisikan secara netral sebagai studi kasus independen.
+ */
+export const projectsData: readonly ProjectItem[] = [
+  {
+    slug: 'ambanimesqd',
+    indexLabel: '01',
+    title: 'AMBANIMESQD',
+    categoryKey: 'community',
+    categoryLabel: {
+      id: 'Platform Komunitas / Ekosistem Digital',
+      en: 'Community Platform / Digital Ecosystem',
+    },
+    yearLabel: '2025 — Present',
+    roleLabel: {
+      id: 'Founder, Developer & Community Operations',
+      en: 'Founder, Developer & Community Operations',
+    },
+    projectTypeLabel: {
+      id: 'Proyek Komunitas Independen',
+      en: 'Independent Community Project',
+    },
+    liveUrl: 'https://ambanimesqd.my.id/',
+    previewImage: {
+      src: '/images/projects/ambanimesqd-preview.svg',
+      alt: {
+        id: 'Placeholder tangkapan layar website platform komunitas AMBANIMESQD',
+        en: 'Screenshot placeholder for the AMBANIMESQD community platform website',
+      },
+      isPlaceholder: true,
+    },
+    shortDescription: {
+      id: 'Platform komunitas digital yang dikembangkan secara independen, memadukan informasi jadwal anime, sumber daya kreator, alat editorial, dan ruang kolaborasi anggota.',
+      en: 'An independently developed digital community platform bringing together anime schedules, creator resources, editorial tools, and community services.',
+    },
+    overview: {
+      id: 'AMBANIMESQD merupakan studi kasus proyek komunitas independen yang didirikan pada Februari 2025. Situs ini berfungsi sebagai portal terpusat untuk informasi jadwal tayang anime (WIB), basis data seiyuu, pustaka aset penyuntingan, serta pengelolaan ekosistem kreator di Discord dan media sosial.',
+      en: 'AMBANIMESQD is an independent community project case study established in February 2025. The platform serves as a centralized portal for anime airing schedules (WIB), a voice-actor directory, creator editing resources, and community operations across Discord and social media.',
+    },
+    objectives: [
+      {
+        id: 'Menyediakan pusat informasi terstruktur dan sumber daya kreatif yang mudah diakses anggota komunitas.',
+        en: 'Provide a structured hub for information and creative resources accessible to community members.',
+      },
+      {
+        id: 'Membangun identitas visual yang konsisten untuk publikasi media sosial, poster, dan komunikasi komunitas.',
+        en: 'Establish a consistent visual identity for social media publications, posters, and community communication.',
+      },
+      {
+        id: 'Menunjang operasional server Discord dan alur kerja harian melalui bot serta otomasi komunitas.',
+        en: 'Support Discord server operations and daily workflows through bots and community automation.',
+      },
+    ],
+    features: [
+      {
+        id: 'Halaman jadwal tayang anime harian (WIB), grafik rating episode, dan direktori profil seiyuu.',
+        en: 'Daily anime airing schedule (WIB), episode rating charts, and voice-actor profile directory.',
+      },
+      {
+        id: 'Editorial Studio berbasis browser untuk pembuatan poster daftar karakter dan kebutuhan publikasi komunitas.',
+        en: 'Browser-based Editorial Studio for composing character list posters and community publishing needs.',
+      },
+      {
+        id: 'Direktori artikel panduan, etalase portofolio kreator, kartu identitas anggota, dan pustaka aset editing.',
+        en: 'Guide article directory, creator portfolio showcase, member identity directory, and editing asset library.',
+      },
+    ],
+    contributions: [
+      {
+        id: 'Founder & Pengelola: menginisiasi proyek, aturan komunitas, dan operasional Discord.',
+        en: 'Founder & Manager: initiated the project, community guidelines, and Discord operations.',
+      },
+      {
+        id: 'Developer: mengembangkan serta memelihara situs web portal dan fitur otomasi/bot Discord.',
+        en: 'Developer: built and maintained the portal website along with Discord bot and automation tools.',
+      },
+      {
+        id: 'Designer & Konten: menyusun materi grafis, poster promosi, dan konten promosi TikTok.',
+        en: 'Designer & Content: produced graphic assets, promotional posters, and TikTok promotional content.',
+      },
+    ],
+    technologies: {
+      confirmed: [
+        { id: 'Pengembangan Website & Publikasi Web', en: 'Website Development & Web Publishing' },
+        { id: 'Desain Grafis & Materi Promosi', en: 'Graphic Design & Promotional Materials' },
+        { id: 'Administrasi & Bot Automation Discord', en: 'Discord Administration & Bot Automation' },
+      ],
+      editableNote: {
+        id: 'Catatan: tambahkan nama bahasa pemrograman/framework spesifik pada src/data/projects.ts setelah siap dipublikasikan untuk verifikasi teknis perekrut.',
+        en: 'Note: add specific programming languages or frameworks in src/data/projects.ts once verified and ready for technical recruiter review.',
+      },
+    },
+    credibilityNote: {
+      id: 'Disajikan secara netral sebagai studi kasus proyek komunitas independen — bukan representasi perusahaan formal maupun identitas utama portofolio.',
+      en: 'Presented neutrally as an independent community platform case study — not a formal corporate employer or the dominant brand of this portfolio.',
+    },
+  },
+  {
+    slug: 'seserahan-by-kalandra',
+    indexLabel: '02',
+    title: 'Seserahan by Kalandra',
+    categoryKey: 'business',
+    categoryLabel: {
+      id: 'Website Bisnis / Kehadiran Digital',
+      en: 'Business Website / Digital Presence',
+    },
+    yearLabel: '2026',
+    roleLabel: {
+      id: 'Web Developer & Visual Designer',
+      en: 'Web Developer & Visual Designer',
+    },
+    projectTypeLabel: {
+      id: 'Proyek Website Bisnis Independen',
+      en: 'Independent Business Website Project',
+    },
+    liveUrl: 'https://seserahan-kalandra.vercel.app/',
+    previewImage: {
+      src: '/images/projects/seserahan-kalandra-preview.svg',
+      alt: {
+        id: 'Placeholder tangkapan layar website bisnis Seserahan by Kalandra',
+        en: 'Screenshot placeholder for the Seserahan by Kalandra business website',
+      },
+      isPlaceholder: true,
+    },
+    shortDescription: {
+      id: 'Website bisnis untuk menyajikan produk dan layanan jasa hias serta sewa box seserahan melalui pengalaman digital yang rapi, responsif, dan terstruktur.',
+      en: 'A business website designed to present seserahan products and decoration rental services through an organized, responsive digital experience.',
+    },
+    overview: {
+      id: 'Website ini dirancang untuk membantu usaha layanan jasa hias dan sewa box seserahan serta bingkai mahar menampilkan katalog visual, cakupan layanan, informasi lokasi studio, dan jalur komunikasi pelanggan secara cepat dan tertata.',
+      en: 'This website helps a seserahan decoration and dowry-frame rental service present its visual lookbook, service scope, studio location details, and direct customer inquiry flow cleanly.',
+    },
+    objectives: [
+      {
+        id: 'Menyajikan katalog layanan sewa box dan jasa hias agar mudah dipahami calon pelanggan.',
+        en: 'Present box rental and floral styling services clearly for prospective customers.',
+      },
+      {
+        id: 'Menyediakan tampilan web yang nyaman diakses melalui perangkat seluler maupun desktop.',
+        en: 'Deliver a clean viewing experience across both mobile and desktop screens.',
+      },
+      {
+        id: 'Mempermudah alur pertanyaan jadwal, pricelist, dan komunikasi pelanggan ke kanal resmi usaha.',
+        en: 'Simplify inquiries regarding availability, pricing, and customer communication.',
+      },
+    ],
+    features: [
+      {
+        id: 'Ringkasan kategori layanan (sewa box acrylic & tray, jasa hias custom floral, dan jangkauan area).',
+        en: 'Structured service overview (acrylic & tray rentals, custom floral styling, and service coverage).',
+      },
+      {
+        id: 'Arsip lookbook visual untuk menampilkan contoh rangkaian produk seserahan.',
+        en: 'Visual lookbook archive showcasing curated seserahan arrangements.',
+      },
+      {
+        id: 'Integrasi tautan informasi lokasi, media sosial, dan kontak cepat untuk pemesanan.',
+        en: 'Direct navigation to location info, social channel, and quick inquiry links.',
+      },
+    ],
+    contributions: [
+      {
+        id: 'Developer: membangun halaman website bisnis yang responsif dan menerapkannya pada Vercel.',
+        en: 'Developer: built the responsive business website and deployed it via Vercel.',
+      },
+      {
+        id: 'Designer: menata komposisi visual editorial, tipografi, dan hierarki informasi produk.',
+        en: 'Designer: structured the editorial visual composition, typography, and product hierarchy.',
+      },
+      {
+        id: 'Digital Communication: merancang alur informasi layanan agar jelas bagi calon pelanggan.',
+        en: 'Digital Communication: organized service information flow for clear customer understanding.',
+      },
+    ],
+    technologies: {
+      confirmed: [
+        { id: 'Desain Web Responsif', en: 'Responsive Web Design' },
+        { id: 'Deployment Vercel', en: 'Vercel Deployment' },
+      ],
+      editableNote: {
+        id: 'Catatan: detail framework atau pustaka frontend spesifik dapat ditambahkan di src/data/projects.ts sesuai implementasi aktual.',
+        en: 'Note: specific frontend framework or library details can be added in src/data/projects.ts to reflect exact implementation.',
+      },
+    },
+  },
+  {
+    slug: 'lythness',
+    indexLabel: '03',
+    title: 'LYTHNESS',
+    categoryKey: 'personal',
+    categoryLabel: {
+      id: 'Personal Branding / Website Kreatif',
+      en: 'Personal Branding / Creative Website',
+    },
+    yearLabel: 'Independent',
+    roleLabel: {
+      id: 'Creator, Developer & Designer',
+      en: 'Creator, Developer & Designer',
+    },
+    projectTypeLabel: {
+      id: 'Eksplorasi Identitas Kreatif Pribadi',
+      en: 'Personal Creative Identity Exploration',
+    },
+    liveUrl: 'https://lythness.devs.surf/',
+    previewImage: {
+      src: '/images/projects/lythness-preview.svg',
+      alt: {
+        id: 'Placeholder tangkapan layar website kreatif LYTHNESS',
+        en: 'Screenshot placeholder for the LYTHNESS creative website',
+      },
+      isPlaceholder: true,
+    },
+    shortDescription: {
+      id: 'Platform digital pribadi yang merepresentasikan alias kreatif LYTHNESS, minat personal, tautan sosial, dan eksperimen antarmuka interaktif.',
+      en: 'A personal digital platform representing the secondary creative alias LYTHNESS, social presence, and interactive interface experiments.',
+    },
+    overview: {
+      id: 'LYTHNESS berperan sebagai ruang digital pribadi bertema "Private Study / Atelier" untuk mengekspresikan sisi kreatif dan kurasi minat individu. Dalam konteks lamaran kerja, situs ini diposisikan sebagai studi kasus personal branding sekunder—bukan pengganti nama resmi Dodi Rohaedi.',
+      en: 'LYTHNESS serves as a personal "Private Study / Atelier" space expressing individual creativity and interests. For job applications, it is strictly positioned as a secondary personal branding case study—never replacing the legal name Dodi Rohaedi.',
+    },
+    objectives: [
+      {
+        id: 'Membangun wadah personal untuk menampilkan minat kreatif, catatan, dan kanal sosial.',
+        en: 'Build a personal space to organize creative interests, notes, and social channels.',
+      },
+      {
+        id: 'Bereksperimen dengan penyampaian visual naratif dan interaksi antarmuka ringan.',
+        en: 'Experiment with editorial visual storytelling and lightweight UI interactions.',
+      },
+    ],
+    features: [
+      {
+        id: 'Direktori ruang digital pribadi dan tautan kanal sosial.',
+        en: 'Personal atelier directory and social media channel links.',
+      },
+      {
+        id: 'Elemen interaktif seperti tampilan jam waktu WIB, status aktivitas, korespondensi surat, dan pemutar audio lokal.',
+        en: 'Interactive touches including a WIB clock display, status indicator, correspondence feature, and local audio player.',
+      },
+    ],
+    contributions: [
+      {
+        id: 'Creator & Designer: merumuskan konsep identitas visual dan arahan editorial situs.',
+        en: 'Creator & Designer: shaped the visual identity concept and editorial direction.',
+      },
+      {
+        id: 'Developer: mengimplementasikan antarmuka web responsif beserta fitur interaktifnya.',
+        en: 'Developer: implemented the responsive web interface and interactive elements.',
+      },
+    ],
+    technologies: {
+      confirmed: [
+        { id: 'Personal Branding & Identitas Visual', en: 'Personal Branding & Visual Identity' },
+        { id: 'Pengembangan Antarmuka Web Interaktif', en: 'Interactive Web Interface Development' },
+      ],
+      editableNote: {
+        id: 'Catatan: tambahkan daftar teknologi spesifik pada src/data/projects.ts sesuai repositori sumber LYTHNESS.',
+        en: 'Note: add the exact technology stack in src/data/projects.ts based on the LYTHNESS source repository.',
+      },
+    },
+    credibilityNote: {
+      id: 'LYTHNESS adalah identitas kreatif sekunder. Seluruh lamaran pekerjaan dan kredensial profesional tetap menggunakan nama lengkap Dodi Rohaedi.',
+      en: 'LYTHNESS is a secondary creative alias. All job applications and professional credentials remain under the full name Dodi Rohaedi.',
+    },
+  },
+];
+
+export function getProjectBySlug(slug: string | undefined): ProjectItem | undefined {
+  return projectsData.find((project) => project.slug === slug);
+}
+
+
+===== src\components\sections\CertificatesSection.astro =====
+---
+import { certificatesData } from '@/data/certificates';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PlaceholderBadge from '@/components/ui/PlaceholderBadge.astro';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+---
+
+<section id="certificates" class="section" aria-labelledby="certificates-heading">
+  <div class="container">
+    <SectionHeading
+      id="certificates-heading"
+      eyebrowKey="certificates.eyebrow"
+      eyebrowId="Kredensial & Pelatihan"
+      eyebrowEn="Credentials & Training"
+      titleKey="certificates.title"
+      titleId="Sertifikat"
+      titleEn="Certificates"
+      subtitleKey="certificates.subtitle"
+      subtitleId="Ruang siap edit di src/data/certificates.ts — hanya untuk sertifikat resmi yang telah diperoleh."
+      subtitleEn="Editable slots in src/data/certificates.ts — strictly for verified certificates you have earned."
+    />
+
+    <div class="cards-grid-2">
+      {certificatesData.map((cert) => (
+        <article class={`record-card ${cert.isPlaceholder ? 'record-card-placeholder' : ''}`}>
+          <div class="record-top">
+            <span class="record-icon">
+              <Icon name="award" size={16} />
+              <span data-lang-id={cert.issueDate.id} data-lang-en={cert.issueDate.en}>
+                {cert.issueDate.id}
+              </span>
+            </span>
+            {cert.isPlaceholder && <PlaceholderBadge />}
+          </div>
+
+          <h3 class="record-title" data-lang-id={cert.title.id} data-lang-en={cert.title.en}>
+            {cert.title.id}
+          </h3>
+          <p class="record-meta" data-lang-id={cert.issuer.id} data-lang-en={cert.issuer.en}>
+            {cert.issuer.id}
+          </p>
+
+          {cert.verificationUrl && !cert.isPlaceholder && (
+            <div>
+              <ExternalLink href={cert.verificationUrl} class="btn btn-ghost btn-sm">
+                <span data-lang-id="Verifikasi Sertifikat" data-lang-en="Verify Credential">
+                  Verifikasi Sertifikat
+                </span>
+                <Icon name="arrow-up-right" size={14} />
+              </ExternalLink>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+===== src\components\sections\AboutSection.astro =====
+---
+import { profileData } from '@/data/profile';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="about" class="section section-alt" aria-labelledby="about-heading">
+  <div class="container">
+    <SectionHeading
+      id="about-heading"
+      eyebrowKey="about.eyebrow"
+      eyebrowId="Profil Singkat"
+      eyebrowEn="Profile Overview"
+      titleKey="about.title"
+      titleId="Tentang Saya"
+      titleEn="About Me"
+    />
+
+    <div class="about-grid">
+      <div class="about-prose">
+        {profileData.aboutParagraphs.map((paragraph) => (
+          <p data-lang-id={paragraph.id} data-lang-en={paragraph.en}>
+            {paragraph.id}
+          </p>
+        ))}
+      </div>
+
+      <aside class="info-panel" aria-label="Ringkasan identitas profesional">
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Nama Lengkap" data-lang-en="Full Name">Nama Lengkap</span>
+          <span class="info-value">{profileData.fullName}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Posisi / Fokus" data-lang-en="Role / Focus">Posisi / Fokus</span>
+          <span class="info-value" data-lang-id={profileData.headline.id} data-lang-en={profileData.headline.en}>{profileData.headline.id}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Lokasi" data-lang-en="Location">Lokasi</span>
+          <span
+            class="info-value"
+            data-lang-id={profileData.locationLabel.id}
+            data-lang-en={profileData.locationLabel.en}
+          >
+            {profileData.locationLabel.id}
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-lang-id="Curriculum Vitae (CV)" data-lang-en="Curriculum Vitae (CV)">
+            Curriculum Vitae (CV)
+          </span>
+          {profileData.cv.available ? (
+            <a href={profileData.cv.filePath} download class="btn btn-primary btn-sm">
+              <Icon name="download" size={14} />
+              <span data-lang-id={profileData.cv.label.id} data-lang-en={profileData.cv.label.en}>
+                {profileData.cv.label.id}
+              </span>
+            </a>
+          ) : (
+            <p
+              class="cv-note"
+              data-lang-id={profileData.cv.unavailableNote.id}
+              data-lang-en={profileData.cv.unavailableNote.en}
+            >
+              {profileData.cv.unavailableNote.id}
+            </p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,555 @@
+---
+import { profileData } from '@/data/profile';
+
+const hasRealPhoto =
+  !profileData.profileImage.isPlaceholder && Boolean(profileData.profileImage.src);
+---
+
+<section id="home" class="dr-hero">
+  <div class="container dr-hero__grid">
+    <div class="dr-hero__content dr-reveal" data-reveal>
+      <div class="dr-hero__eyebrow">
+        <span class="dr-status-badge">
+          <span class="dr-status-badge__dot" aria-hidden="true"></span>
+          <span
+            data-lang-id={profileData.availabilityLabel.id}
+            data-lang-en={profileData.availabilityLabel.en}
+          >
+            {profileData.availabilityLabel.id}
+          </span>
+        </span>
+        <span class="dr-eyebrow-label" data-i18n="hero.eyebrow">Portofolio</span>
+      </div>
+
+      <h1 class="dr-hero__title">{profileData.fullName}</h1>
+      <p
+        class="dr-hero__role"
+        data-lang-id={profileData.roleTitle.id}
+        data-lang-en={profileData.roleTitle.en}
+      >
+        {profileData.roleTitle.id}
+      </p>
+
+      <h2
+        class="dr-hero__headline"
+        data-lang-id={profileData.heroTagline.id}
+        data-lang-en={profileData.heroTagline.en}
+      >
+        {profileData.heroTagline.id}
+      </h2>
+
+      <p
+        class="dr-hero__summary"
+        data-lang-id={profileData.heroSummary.id}
+        data-lang-en={profileData.heroSummary.en}
+      >
+        {profileData.heroSummary.id}
+      </p>
+
+      <div class="dr-hero__actions">
+        <a href="/#projects" class="dr-btn dr-btn--primary" data-nav-section="projects">
+          <span data-i18n="hero.ctaProjects">Lihat Proyek</span>
+          <svg class="dr-btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+
+        <a href="/#contact" class="dr-btn dr-btn--secondary" data-nav-section="contact">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+        </a>
+      </div>
+
+      <dl class="dr-hero__meta">
+        <div class="dr-meta-item">
+          <dt data-lang-id="Nama" data-lang-en="Name">Nama</dt>
+          <dd>{profileData.fullName}</dd>
+        </div>
+        <div class="dr-meta-item">
+          <dt data-lang-id="Alias" data-lang-en="Alias">Alias</dt>
+          <dd>{profileData.creativeAlias}</dd>
+        </div>
+        <div class="dr-meta-item">
+          <dt data-lang-id="Domisili" data-lang-en="Based in">Domisili</dt>
+          <dd data-lang-id="Karawang, Jawa Barat" data-lang-en="Karawang, West Java">
+            Karawang, Jawa Barat
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="dr-hero__visual dr-reveal" data-reveal data-reveal-delay="90">
+      <figure class="dr-card">
+        <div class="dr-card__media">
+          {hasRealPhoto && (
+            <img
+              src={profileData.profileImage.src}
+              alt={profileData.profileImage.alt.id}
+              data-lang-alt-id={profileData.profileImage.alt.id}
+              data-lang-alt-en={profileData.profileImage.alt.en}
+              class="dr-card__img"
+              loading="eager"
+              decoding="async"
+              data-profile-photo
+            />
+          )}
+
+          <div
+            class="dr-card__panel"
+            data-profile-fallback
+            hidden={hasRealPhoto}
+            aria-label="Logo monogram Dodi Rohaedi"
+          >
+            <div class="dr-card__grid-bg" aria-hidden="true"></div>
+
+            <div class="dr-card__top">
+              <span class="dr-card__chip">DR · ID</span>
+              <span class="dr-card__pill" data-lang-id="Profil" data-lang-en="Profile">
+                Profil
+              </span>
+            </div>
+
+            <div class="dr-card__center">
+              <svg class="dr-card__monogram" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                <rect x="6" y="6" width="100" height="100" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.24)" stroke-width="1.3"></rect>
+                <rect x="16" y="16" width="80" height="80" rx="16" stroke="rgba(255,255,255,0.12)" stroke-width="1"></rect>
+                <circle cx="88" cy="24" r="3" fill="#5eead4"></circle>
+                <text
+                  x="56"
+                  y="66"
+                  text-anchor="middle"
+                  fill="#F8FAFC"
+                  font-size="34"
+                  font-weight="800"
+                  letter-spacing="1.5"
+                  font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+                >
+                  DR
+                </text>
+              </svg>
+              <p class="dr-card__alias">{profileData.creativeAlias}</p>
+            </div>
+
+            <ul class="dr-card__tags" aria-label="Bidang utama">
+              <li data-lang-id="Office" data-lang-en="Office">Office</li>
+              <li data-lang-id="Web AI" data-lang-en="Web AI">Web AI</li>
+              <li data-lang-id="Komunitas" data-lang-en="Community">Komunitas</li>
+            </ul>
+          </div>
+        </div>
+
+        <figcaption class="dr-card__footer">
+          <div class="dr-card__identity">
+            <span class="dr-card__name">{profileData.fullName}</span>
+            <span class="dr-card__sub" data-lang-id={profileData.roleTitle.id} data-lang-en={profileData.roleTitle.en}>
+              {profileData.roleTitle.id}
+            </span>
+          </div>
+          <span class="dr-card__loc">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span>Karawang</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dr-hero {
+    padding-block: clamp(1.65rem, 3.8vh, 3rem) clamp(2.25rem, 4.8vh, 3.5rem);
+  }
+
+  .dr-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(260px, 326px);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .dr-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .dr-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    background-color: var(--color-status-ok-bg);
+    border: 1px solid var(--color-status-ok-border);
+    color: var(--color-status-ok);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .dr-status-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--color-status-ok);
+    box-shadow: 0 0 0 3px var(--color-status-ok-bg);
+    flex-shrink: 0;
+  }
+
+  .dr-eyebrow-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-text-muted);
+  }
+
+  .dr-hero__title {
+    margin: 0;
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-text-heading);
+  }
+
+  .dr-hero__role {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.06rem, 1.65vw, 1.28rem);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    letter-spacing: -0.01em;
+  }
+
+  .dr-hero__headline {
+    margin: 0.95rem 0 0;
+    max-width: 42ch;
+    font-size: clamp(1.04rem, 1.45vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    color: var(--color-text-heading);
+  }
+
+  .dr-hero__summary {
+    margin: 0.55rem 0 0;
+    max-width: 58ch;
+    font-size: clamp(0.92rem, 1.02vw, 0.98rem);
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  .dr-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.72rem;
+    margin-top: 1.3rem;
+  }
+
+  .dr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .dr-btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border: 1px solid var(--color-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dr-btn--primary:hover {
+    transform: translateY(-1.5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .dr-btn--primary:hover .dr-btn__arrow {
+    transform: translateX(3px);
+  }
+
+  .dr-btn__arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .dr-btn--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dr-btn--secondary:hover {
+    background-color: var(--color-surface-subtle);
+    transform: translateY(-1.5px);
+  }
+
+  .dr-hero__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 1.45rem 0 0;
+    padding-top: 1.05rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dr-meta-item dt {
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.18rem;
+  }
+
+  .dr-meta-item dd {
+    margin: 0;
+    font-size: 0.89rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+
+  .dr-card {
+    margin: 0;
+    padding: 0.7rem;
+    border-radius: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+
+  .dr-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+  }
+
+  .dr-card__media {
+    position: relative;
+    aspect-ratio: 4 / 4.2;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #17263b;
+  }
+
+  .dr-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 14%;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dr-card:hover .dr-card__img {
+    transform: scale(1.025);
+  }
+
+  .dr-card__panel {
+    position: relative;
+    height: 100%;
+    padding: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #f8fafc;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 48%),
+      radial-gradient(circle at 10% 90%, rgba(45, 212, 191, 0.14), transparent 52%),
+      linear-gradient(155deg, #17263b 0%, #0e1726 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .dr-card__grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 26px 26px;
+    pointer-events: none;
+  }
+
+  .dr-card__top,
+  .dr-card__center,
+  .dr-card__tags {
+    position: relative;
+    z-index: 1;
+  }
+
+  .dr-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .dr-card__chip {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(248, 250, 252, 0.76);
+  }
+
+  .dr-card__pill {
+    font-size: 0.67rem;
+    font-weight: 600;
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+    color: #5eead4;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(94, 234, 212, 0.28);
+  }
+
+  .dr-card__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .dr-card__monogram {
+    width: 100px;
+    height: 100px;
+    display: block;
+  }
+
+  .dr-card__alias {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: rgba(248, 250, 252, 0.68);
+  }
+
+  .dr-card__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.36rem;
+  }
+
+  .dr-card__tags li {
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: rgba(248, 250, 252, 0.88);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .dr-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 0.3rem 0.12rem;
+  }
+
+  .dr-card__identity {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.24;
+  }
+
+  .dr-card__name {
+    font-size: 0.89rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+  }
+
+  .dr-card__sub {
+    font-size: 0.73rem;
+    color: var(--color-text-muted);
+  }
+
+  .dr-card__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .dr-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dr-hero__visual {
+      max-width: 320px;
+      width: 100%;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .dr-hero__actions {
+      flex-direction: column;
+    }
+
+    .dr-btn {
+      width: 100%;
+    }
+
+    .dr-hero__meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dr-btn,
+    .dr-btn__arrow,
+    .dr-card,
+    .dr-card__img {
+      transition: none;
+    }
+
+    .dr-btn--primary:hover,
+    .dr-btn--secondary:hover,
+    .dr-card:hover {
+      transform: none;
+    }
+
+    .dr-btn--primary:hover .dr-btn__arrow,
+    .dr-card:hover .dr-card__img {
+      transform: none;
+    }
+  }
+</style>

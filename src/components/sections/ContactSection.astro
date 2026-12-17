@@ -1,0 +1,380 @@
+---
+import { contactChannels, contactEmailConfig } from '@/data/contact';
+import { getSafeContactHref } from '@/utils/url';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PlaceholderBadge from '@/components/ui/PlaceholderBadge.astro';
+
+const hasConfiguredEmail = Boolean(contactEmailConfig.address.trim());
+const hasFormEndpoint = Boolean(contactEmailConfig.formEndpoint?.trim());
+---
+
+<section id="contact" class="section section-alt" aria-labelledby="contact-heading">
+  <div class="container">
+    <SectionHeading
+      id="contact-heading"
+      eyebrowKey="contact.eyebrow"
+      eyebrowId="Kontak"
+      eyebrowEn="Contact"
+      titleKey="contact.title"
+      titleId="Tertarik Bekerja Sama?"
+      titleEn="Interested in Working Together?"
+      subtitleKey="contact.subtitle"
+      subtitleId="Terbuka untuk peluang kerja, magang, maupun kolaborasi di area Karawang dan sekitarnya (atau remote)."
+      subtitleEn="Open to full-time roles, internships, and collaborations around Karawang or remote."
+    />
+
+    <div class="contact-grid">
+      <div class="contact-channels">
+        {contactChannels.map((channel) => {
+          const safeHref = !channel.isPlaceholder ? getSafeContactHref(channel.href) : null;
+          const isExternal = safeHref ? safeHref.startsWith('https://') : false;
+
+          return (
+            <article
+              class:list={[
+                'contact-card',
+                {
+                  'contact-card-placeholder': channel.isPlaceholder,
+                  'contact-card--clickable': Boolean(safeHref),
+                },
+              ]}
+            >
+              <div class="contact-card-left">
+                <span class="contact-icon-wrap" aria-hidden="true">
+                  <Icon name={channel.icon} size={18} />
+                </span>
+                <div class="contact-card-copy">
+                  <p class="contact-label">{channel.label}</p>
+                  {safeHref ? (
+                    <a
+                      href={safeHref}
+                      class="contact-value contact-card__link"
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                    >
+                      {channel.value}
+                    </a>
+                  ) : (
+                    <p class="contact-value">{channel.value}</p>
+                  )}
+                  <p class="contact-note" data-lang-id={channel.note.id} data-lang-en={channel.note.en}>
+                    {channel.note.id}
+                  </p>
+                </div>
+              </div>
+              {safeHref && (
+                <span class="contact-card__arrow" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={16} />
+                </span>
+              )}
+              {channel.isPlaceholder && <PlaceholderBadge labelId="Editable" labelEn="Editable" />}
+            </article>
+          );
+        })}
+      </div>
+
+      <form
+        id="contact-form"
+        class="draft-panel"
+        data-contact-form
+        data-endpoint={contactEmailConfig.formEndpoint}
+        data-email={contactEmailConfig.address}
+        novalidate
+      >
+        <h3 class="draft-title">
+          <Icon name="mail" size={18} />
+          <span data-lang-id="Kirim Pesan Langsung" data-lang-en="Send a Direct Message">
+            Kirim Pesan Langsung
+          </span>
+        </h3>
+        <p
+          class="draft-desc"
+          data-lang-id="Pesan akan dikirim langsung ke email saya (dodirohaedi6@gmail.com). Anda juga tetap bisa menyalin draf atau membuka aplikasi email bawaan."
+          data-lang-en="Your message goes straight to my inbox (dodirohaedi6@gmail.com). You can also copy the draft or open your email app."
+        >
+          Pesan akan dikirim langsung ke email saya (dodirohaedi6@gmail.com). Anda juga tetap bisa menyalin draf atau membuka aplikasi email bawaan.
+        </p>
+
+        <!-- Honeypot anti-spam -->
+        <input
+          type="text"
+          name="_honey"
+          class="dr-hp-field"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="draft-name" class="form-label" data-lang-id="Nama / Instansi" data-lang-en="Name / Company">
+              Nama / Instansi
+            </label>
+            <input
+              id="draft-name"
+              name="name"
+              type="text"
+              class="form-input"
+              maxlength="100"
+              autocomplete="name"
+              data-placeholder-id="Contoh: HRD PT Maju Jaya"
+              data-placeholder-en="e.g., Jane from Acme Corp"
+              placeholder="Contoh: HRD PT Maju Jaya"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="draft-email" class="form-label">
+              <span data-lang-id="Email Balasan" data-lang-en="Reply-to Email">Email Balasan</span>
+              <span class="form-req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="draft-email"
+              name="email"
+              type="email"
+              class="form-input"
+              maxlength="120"
+              autocomplete="email"
+              required
+              data-placeholder-id="nama@perusahaan.com"
+              data-placeholder-en="you@company.com"
+              placeholder="nama@perusahaan.com"
+            />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="draft-subject" class="form-label">
+            <span data-lang-id="Topik" data-lang-en="Subject">Topik</span>
+            <span class="form-req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="draft-subject"
+            name="subject"
+            type="text"
+            class="form-input"
+            maxlength="120"
+            required
+            data-placeholder-id="Contoh: Undangan Wawancara / Tawaran Magang"
+            data-placeholder-en="e.g., Interview Invitation / Internship Role"
+            placeholder="Contoh: Undangan Wawancara / Tawaran Magang"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="draft-message" class="form-label">
+            <span data-lang-id="Pesan" data-lang-en="Message">Pesan</span>
+            <span class="form-req" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="draft-message"
+            name="message"
+            class="form-textarea"
+            maxlength="1500"
+            rows="4"
+            required
+            data-placeholder-id="Tuliskan posisi, jadwal diskusi, atau detail keperluan Anda..."
+            data-placeholder-en="Share the role, schedule, or project details..."
+            placeholder="Tuliskan posisi, jadwal diskusi, atau detail keperluan Anda..."
+          ></textarea>
+        </div>
+
+        <div class="draft-actions">
+          <button
+            type="submit"
+            class="btn btn-primary btn-sm draft-submit-btn"
+            data-draft-submit
+            disabled={!hasFormEndpoint && !hasConfiguredEmail}
+          >
+            <span class="draft-submit-spinner" aria-hidden="true"></span>
+            <svg class="draft-submit-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            <span data-submit-label data-lang-id="Kirim Pesan" data-lang-en="Send Message">Kirim Pesan</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm" data-draft-copy>
+            <Icon name="copy" size={14} />
+            <span data-lang-id="Salin Draf" data-lang-en="Copy Draft">Salin Draf</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-draft-mail
+            data-email={contactEmailConfig.address}
+            disabled={!hasConfiguredEmail}
+            aria-disabled={hasConfiguredEmail ? 'false' : 'true'}
+          >
+            <Icon name="mail" size={14} />
+            <span data-lang-id="Buka App Email" data-lang-en="Open Email App">Buka App Email</span>
+          </button>
+        </div>
+
+        <p class="draft-feedback" data-draft-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-card--clickable {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition:
+      border-color 220ms ease,
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 240ms ease;
+  }
+
+  .contact-card--clickable:hover {
+    border-color: var(--color-border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-card-copy {
+    min-width: 0;
+  }
+
+  .contact-icon-wrap {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, color 220ms ease;
+  }
+
+  .contact-card--clickable:hover .contact-icon-wrap {
+    transform: scale(1.06);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .contact-card__arrow {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    opacity: 0.65;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, color 200ms ease;
+  }
+
+  .contact-card--clickable:hover .contact-card__arrow {
+    opacity: 1;
+    color: var(--color-text-heading);
+    transform: translate(2px, -2px);
+  }
+
+  .contact-card__link {
+    position: static;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  .contact-card__link:focus-visible {
+    outline: none;
+  }
+
+  .contact-card--clickable:has(.contact-card__link:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .dr-hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .form-req {
+    color: #dc2626;
+    margin-left: 0.15rem;
+    font-weight: 700;
+  }
+
+  .form-input[aria-invalid='true'],
+  .form-textarea[aria-invalid='true'] {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+  }
+
+  .draft-submit-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: dr-spin 650ms linear infinite;
+  }
+
+  .draft-submit-btn.is-loading .draft-submit-spinner {
+    display: inline-block;
+  }
+
+  .draft-submit-btn.is-loading .draft-submit-icon {
+    display: none;
+  }
+
+  .draft-submit-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
+
+  @keyframes dr-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .draft-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .draft-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-card--clickable,
+    .contact-icon-wrap,
+    .contact-card__arrow {
+      transition: none;
+    }
+
+    .contact-card--clickable:hover,
+    .contact-card--clickable:hover .contact-icon-wrap,
+    .contact-card--clickable:hover .contact-card__arrow {
+      transform: none;
+    }
+
+    .draft-submit-spinner {
+      animation: none;
+    }
+  }
+</style>

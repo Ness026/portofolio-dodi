@@ -1,0 +1,33 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'sm';
+  class?: string;
+  download?: boolean;
+  dataI18n?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  download = false,
+  dataI18n,
+} = Astro.props;
+
+const classes = ['btn', `btn-${variant}`, size === 'sm' ? 'btn-sm' : '', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes} download={download || undefined} data-i18n={dataI18n}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class={classes} data-i18n={dataI18n}>
+    <slot />
+  </button>
+)}

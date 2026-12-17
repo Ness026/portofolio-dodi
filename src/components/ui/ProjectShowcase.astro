@@ -1,0 +1,644 @@
+---
+import type { ProjectItem } from '@/types/portfolio';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const isMobileShowcase = project.slug === 'seserahan-by-kalandra';
+const displayUrl = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const dialogId = `showcase-lightbox-${project.slug}`;
+const hasImage = !project.previewImage.isPlaceholder && Boolean(project.previewImage.src);
+---
+
+{hasImage && (
+  <div class="showcase-wrap dr-reveal" data-reveal>
+    {isMobileShowcase ? (
+      <div class="showcase-mobile-stage">
+        <div class="showcase-phone-col">
+          <button
+            type="button"
+            class="showcase-phone-btn"
+            data-lightbox-open={dialogId}
+            aria-label={`Perbesar tampilan mobile ${project.title}`}
+          >
+            <div class="showcase-phone">
+              <span class="showcase-phone__notch" aria-hidden="true"></span>
+              <div class="showcase-phone__screen">
+                <img
+                  src={project.previewImage.src}
+                  alt={project.previewImage.alt.id}
+                  data-lang-alt-id={project.previewImage.alt.id}
+                  data-lang-alt-en={project.previewImage.alt.en}
+                  class="showcase-phone__img"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <span class="showcase-zoom-hint" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6M8 11h6" />
+              </svg>
+              <span data-lang-id="Klik untuk perbesar" data-lang-en="Click to zoom">Klik untuk perbesar</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="showcase-info-col">
+          <span class="showcase-chip" data-lang-id="Tampilan Mobile · Katalog Lokal" data-lang-en="Mobile View · Local Catalog">
+            Tampilan Mobile · Katalog Lokal
+          </span>
+          <h2 class="showcase-title">{project.title}</h2>
+          <p
+            class="showcase-desc"
+            data-lang-id="Dirancang ramah layar ponsel karena mayoritas calon pelanggan usaha lokal mengakses katalog melalui tautan Instagram dan WhatsApp."
+            data-lang-en="Designed mobile-first since most local business visitors browse catalogs from Instagram and WhatsApp links."
+          >
+            Dirancang ramah layar ponsel karena mayoritas calon pelanggan usaha lokal mengakses katalog melalui tautan Instagram dan WhatsApp.
+          </p>
+
+          <ul class="showcase-highlights">
+            <li>
+              <span class="showcase-highlights__num">01</span>
+              <div>
+                <strong data-lang-id="Sewa Box & Bingkai Mahar" data-lang-en="Box & Dowry Frame Rental">
+                  Sewa Box &amp; Bingkai Mahar
+                </strong>
+                <span data-lang-id="Pilihan acrylic dan tray rapi." data-lang-en="Acrylic and curated tray options.">
+                  Pilihan acrylic dan tray rapi.
+                </span>
+              </div>
+            </li>
+            <li>
+              <span class="showcase-highlights__num">02</span>
+              <div>
+                <strong data-lang-id="Jasa Hias Custom Floral" data-lang-en="Custom Floral Styling">
+                  Jasa Hias Custom Floral
+                </strong>
+                <span data-lang-id="Rangkaian lamaran dan pernikahan." data-lang-en="Engagement and wedding styling.">
+                  Rangkaian lamaran dan pernikahan.
+                </span>
+              </div>
+            </li>
+            <li>
+              <span class="showcase-highlights__num">03</span>
+              <div>
+                <strong data-lang-id="Area Layanan & Pemesanan" data-lang-en="Service Area & Booking">
+                  Area Layanan &amp; Pemesanan
+                </strong>
+                <span data-lang-id="Jayamukti, Banyusari, Karawang & sekitarnya." data-lang-en="Jayamukti, Banyusari, Karawang & nearby areas.">
+                  Jayamukti, Banyusari, Karawang &amp; sekitarnya.
+                </span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="showcase-actions">
+            <ExternalLink href={project.liveUrl} class="btn btn-primary btn-sm">
+              <span data-lang-id="Kunjungi Website" data-lang-en="Visit Live Site">Kunjungi Website</span>
+              <Icon name="arrow-up-right" size={14} />
+            </ExternalLink>
+            <button type="button" class="btn btn-secondary btn-sm" data-lightbox-open={dialogId}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              <span data-lang-id="Lihat Layar Penuh" data-lang-en="Full View">Lihat Layar Penuh</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class:list={['showcase-browser', `showcase-browser--${project.slug}`]}>
+        <div class="showcase-browser__bar">
+          <div class="showcase-browser__left">
+            <span class="showcase-browser__dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="showcase-browser__url">{displayUrl}</span>
+          </div>
+          <button
+            type="button"
+            class="showcase-browser__zoom"
+            data-lightbox-open={dialogId}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+            <span data-lang-id="Perbesar" data-lang-en="Expand">Perbesar</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="showcase-browser__viewport"
+          data-lightbox-open={dialogId}
+          aria-label={`Perbesar tangkapan layar ${project.title}`}
+        >
+          <img
+            src={project.previewImage.src}
+            alt={project.previewImage.alt.id}
+            data-lang-alt-id={project.previewImage.alt.id}
+            data-lang-alt-en={project.previewImage.alt.en}
+            class="showcase-browser__img"
+            loading="eager"
+            decoding="async"
+          />
+        </button>
+      </div>
+    )}
+
+    <dialog id={dialogId} class="showcase-lightbox" aria-label={`Pratinjau penuh ${project.title}`}>
+      <div class="showcase-lightbox__inner">
+        <div class="showcase-lightbox__top">
+          <span class="showcase-lightbox__title">{project.title} — {displayUrl}</span>
+          <button
+            type="button"
+            class="showcase-lightbox__close"
+            data-lightbox-close
+            aria-label="Tutup pratinjau"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="showcase-lightbox__body">
+          <img
+            src={project.previewImage.src}
+            alt={project.previewImage.alt.id}
+            class="showcase-lightbox__img"
+          />
+        </div>
+      </div>
+    </dialog>
+  </div>
+)}
+
+<script>
+  function initShowcases(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((btn) => {
+      if (btn.dataset.lightboxBound === 'true') return;
+      btn.dataset.lightboxBound = 'true';
+
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.lightboxOpen;
+        if (!id) return;
+        const dialog = document.getElementById(id) as HTMLDialogElement | null;
+        if (!dialog) return;
+
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLDialogElement>('.showcase-lightbox').forEach((dialog) => {
+      if (dialog.dataset.lightboxBound === 'true') return;
+      dialog.dataset.lightboxBound = 'true';
+
+      const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+      closeBtn?.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+    });
+  }
+
+  initShowcases();
+</script>
+
+<style>
+  .showcase-wrap {
+    margin-block: 1.5rem 2.25rem;
+  }
+
+  /* ===== Showcase Mobile Stage (Seserahan by Kalandra) ===== */
+  .showcase-mobile-stage {
+    display: grid;
+    grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 3.2vw, 2.5rem);
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(168, 92, 92, 0.14), transparent 52%),
+      radial-gradient(circle at 90% 85%, rgba(212, 163, 115, 0.12), transparent 50%),
+      var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .showcase-phone-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .showcase-phone-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: zoom-in;
+    color: var(--color-text-muted);
+  }
+
+  .showcase-phone-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 6px;
+    border-radius: 24px;
+  }
+
+  .showcase-phone {
+    width: min(268px, 72vw);
+    padding: 9px;
+    border-radius: 30px;
+    background: linear-gradient(155deg, #3c222a 0%, #241319 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 22px 44px rgba(36, 19, 25, 0.28),
+      0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+  }
+
+  .showcase-phone-btn:hover .showcase-phone {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 28px 52px rgba(36, 19, 25, 0.34);
+  }
+
+  .showcase-phone__notch {
+    display: block;
+    width: 64px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.24);
+    margin: 2px auto 8px;
+  }
+
+  .showcase-phone__screen {
+    border-radius: 21px;
+    overflow: hidden;
+    background-color: #f7f0e8;
+    max-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .showcase-phone__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    object-position: top center;
+  }
+
+  .showcase-zoom-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .showcase-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .showcase-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-heading);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+  }
+
+  .showcase-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-text-heading);
+    line-height: 1.15;
+  }
+
+  .showcase-desc {
+    margin: 0;
+    max-width: 50ch;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+
+  .showcase-highlights {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .showcase-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 12px;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+  }
+
+  .showcase-highlights__num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    padding-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  .showcase-highlights li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .showcase-highlights strong {
+    font-size: 0.88rem;
+    color: var(--color-text-heading);
+  }
+
+  .showcase-highlights li div span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+  }
+
+  /* ===== Showcase Browser Frame (AMBANIMESQD & LYTHNESS) ===== */
+  .showcase-browser {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    background-color: var(--color-surface);
+  }
+
+  .showcase-browser__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    background-color: var(--color-surface-subtle);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .showcase-browser__left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .showcase-browser__dots {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .showcase-browser__dots i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-border-strong);
+  }
+
+  .showcase-browser__url {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .showcase-browser__zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .showcase-browser__zoom:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-subtle);
+  }
+
+  .showcase-browser__viewport {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    overflow: hidden;
+    background-color: var(--color-surface-subtle);
+  }
+
+  .showcase-browser--ambanimesqd .showcase-browser__viewport {
+    background-color: #120f0b;
+  }
+
+  .showcase-browser--lythness .showcase-browser__viewport {
+    background-color: #1a130c;
+  }
+
+  .showcase-browser__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .showcase-browser__viewport:hover .showcase-browser__img {
+    transform: scale(1.012);
+  }
+
+  /* ===== Lightbox Dialog ===== */
+  .showcase-lightbox {
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    max-width: min(94vw, 1280px);
+    max-height: 92vh;
+    background-color: #0e1726;
+    color: #f8fafc;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .showcase-lightbox[open] {
+    animation: showcase-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .showcase-lightbox::backdrop {
+    background-color: rgba(8, 13, 23, 0.8);
+    backdrop-filter: blur(5px);
+  }
+
+  .showcase-lightbox__inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+  }
+
+  .showcase-lightbox__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .showcase-lightbox__title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: rgba(248, 250, 252, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .showcase-lightbox__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .showcase-lightbox__close:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .showcase-lightbox__body {
+    padding: 0.75rem;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .showcase-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 78px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  @keyframes showcase-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (max-width: 820px) {
+    .showcase-mobile-stage {
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-info-col {
+      align-items: stretch;
+    }
+
+    .showcase-chip {
+      align-self: flex-start;
+    }
+
+    .showcase-actions {
+      flex-direction: column;
+    }
+
+    .showcase-actions :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-phone,
+    .showcase-browser__img {
+      transition: none;
+    }
+
+    .showcase-phone-btn:hover .showcase-phone,
+    .showcase-browser__viewport:hover .showcase-browser__img {
+      transform: none;
+    }
+
+    .showcase-lightbox[open] {
+      animation: none;
+    }
+  }
+</style>

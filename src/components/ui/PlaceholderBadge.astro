@@ -1,0 +1,15 @@
+---
+interface Props {
+  labelId?: string;
+  labelEn?: string;
+}
+
+const {
+  labelId = 'Placeholder — Siap Edit',
+  labelEn = 'Placeholder — Editable',
+} = Astro.props;
+---
+
+<span class="placeholder-badge" data-lang-id={labelId} data-lang-en={labelEn}>
+  {labelId}
+</span>

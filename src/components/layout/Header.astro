@@ -1,0 +1,592 @@
+---
+import { profileData } from '@/data/profile';
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
+
+const navItems = [
+  { href: '/#home', id: 'home', key: 'nav.home', label: 'Beranda', icon: 'home' },
+  { href: '/#about', id: 'about', key: 'nav.about', label: 'Tentang', icon: 'user' },
+  { href: '/#projects', id: 'projects', key: 'nav.projects', label: 'Proyek', icon: 'folder' },
+  { href: '/#skills', id: 'skills', key: 'nav.skills', label: 'Keahlian', icon: 'layers' },
+  { href: '/#experience', id: 'experience', key: 'nav.experience', label: 'Pengalaman', icon: 'briefcase' },
+  { href: '/#education', id: 'education', key: 'nav.education', label: 'Pendidikan', icon: 'cap' },
+  { href: '/#contact', id: 'contact', key: 'nav.contact', label: 'Kontak', icon: 'mail' },
+] as const;
+
+const pathname = Astro.url.pathname;
+const isProjectsPage = pathname.startsWith('/projects');
+---
+
+<header class="dr-header" data-dr-header>
+  <div class="dr-header__inner">
+    <a href="/#home" class="dr-brand" aria-label="Dodi Rohaedi — Beranda" data-nav-section="home">
+      <svg class="dr-brand__mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect width="38" height="38" rx="10" fill="var(--color-accent)"></rect>
+        <rect x="4" y="4" width="30" height="30" rx="7" stroke="var(--color-accent-contrast)" stroke-opacity="0.24" stroke-width="1.2"></rect>
+        <text
+          x="19"
+          y="24"
+          text-anchor="middle"
+          fill="var(--color-accent-contrast)"
+          font-size="14"
+          font-weight="700"
+          letter-spacing="0.4"
+          font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+        >
+          DR
+        </text>
+      </svg>
+      <span class="dr-brand__text">
+        <strong class="dr-brand__name">{profileData.fullName}</strong>
+        <span class="dr-brand__role" data-lang-id={profileData.roleTitle.id} data-lang-en={profileData.roleTitle.en}>
+          {profileData.roleTitle.id}
+        </span>
+      </span>
+    </a>
+
+    <nav class="dr-nav" aria-label="Navigasi utama">
+      <ul class="dr-nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['dr-nav__link', { 'is-active': item.id === 'projects' && isProjectsPage }]}
+              data-nav-section={item.id}
+              aria-current={item.id === 'projects' && isProjectsPage ? 'page' : undefined}
+            >
+              <svg class="dr-nav__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                {item.icon === 'home' && (
+                  <>
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+                  </>
+                )}
+                {item.icon === 'user' && (
+                  <>
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </>
+                )}
+                {item.icon === 'folder' && (
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                )}
+                {item.icon === 'layers' && (
+                  <>
+                    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                    <path d="m3 12 9 5 9-5" />
+                    <path d="m3 16 9 5 9-5" />
+                  </>
+                )}
+                {item.icon === 'briefcase' && (
+                  <>
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M3 12h18" />
+                  </>
+                )}
+                {item.icon === 'cap' && (
+                  <>
+                    <path d="m2 9 10-5 10 5-10 5-10-5Z" />
+                    <path d="M6 11v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+                    <path d="M22 9v6" />
+                  </>
+                )}
+                {item.icon === 'mail' && (
+                  <>
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </>
+                )}
+              </svg>
+              <span data-i18n={item.key}>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="dr-controls">
+      {profileData.cv.available && (
+        <a href={profileData.cv.filePath} download class="dr-cv-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 20h16" />
+          </svg>
+          <span data-lang-id={profileData.cv.label.id} data-lang-en={profileData.cv.label.en}>
+            {profileData.cv.label.id}
+          </span>
+        </a>
+      )}
+
+      <button
+        type="button"
+        class="dr-lang-btn"
+        data-lang-toggle
+        aria-label="Bahasa Indonesia aktif. Klik untuk ganti ke English"
+        title="Ganti bahasa (ID / EN)"
+      >
+        <span class="dr-lang-track" aria-hidden="true">
+          <span class="dr-lang-opt is-active" data-lang-opt="id">ID</span>
+          <span class="dr-lang-opt" data-lang-opt="en">EN</span>
+        </span>
+      </button>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        class="dr-menu-btn"
+        data-mobile-menu-btn
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg class="dr-menu-btn__open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+        <svg class="dr-menu-btn__close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 6 12 12" />
+          <path d="M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="dr-drawer-backdrop" data-mobile-backdrop hidden></div>
+<div id="mobile-drawer" class="dr-drawer" data-mobile-drawer hidden>
+  <nav aria-label="Navigasi seluler">
+    <ul class="dr-drawer__list">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['dr-drawer__link', { 'is-active': item.id === 'projects' && isProjectsPage }]}
+            data-nav-section={item.id}
+            aria-current={item.id === 'projects' && isProjectsPage ? 'page' : undefined}
+          >
+            <span class="dr-drawer__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                {item.icon === 'home' && (
+                  <>
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+                  </>
+                )}
+                {item.icon === 'user' && (
+                  <>
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </>
+                )}
+                {item.icon === 'folder' && (
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                )}
+                {item.icon === 'layers' && (
+                  <>
+                    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                    <path d="m3 12 9 5 9-5" />
+                    <path d="m3 16 9 5 9-5" />
+                  </>
+                )}
+                {item.icon === 'briefcase' && (
+                  <>
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M3 12h18" />
+                  </>
+                )}
+                {item.icon === 'cap' && (
+                  <>
+                    <path d="m2 9 10-5 10 5-10 5-10-5Z" />
+                    <path d="M6 11v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+                    <path d="M22 9v6" />
+                  </>
+                )}
+                {item.icon === 'mail' && (
+                  <>
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </>
+                )}
+              </svg>
+            </span>
+            <span data-i18n={item.key}>{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {profileData.cv.available && (
+      <div class="dr-drawer__footer">
+        <a href={profileData.cv.filePath} download class="dr-cv-btn dr-cv-btn--full">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 20h16" />
+          </svg>
+          <span data-lang-id={profileData.cv.label.id} data-lang-en={profileData.cv.label.en}>
+            {profileData.cv.label.id}
+          </span>
+        </a>
+      </div>
+    )}
+  </nav>
+</div>
+
+<style>
+  .dr-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--color-header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-header-border);
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .dr-header[data-scrolled='true'] {
+    box-shadow: var(--shadow-header);
+    border-bottom-color: var(--color-border);
+  }
+
+  .dr-header__inner {
+    width: min(1160px, 100% - clamp(1.5rem, 4vw, 3rem));
+    height: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--color-text-heading);
+    flex-shrink: 0;
+    padding: 4px;
+    margin-left: -4px;
+    border-radius: 12px;
+  }
+
+  .dr-brand__mark {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dr-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.22;
+  }
+
+  .dr-brand__name {
+    font-size: 0.93rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .dr-brand__role {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  /* Desktop Navigation */
+  .dr-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .dr-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+  }
+
+  .dr-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.45rem 0.56rem;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .dr-nav__icon {
+    flex-shrink: 0;
+    opacity: 0.82;
+    transition: opacity 160ms ease;
+  }
+
+  .dr-nav__link:hover,
+  .dr-nav__link.is-active {
+    color: var(--color-text-heading);
+    background-color: var(--color-accent-soft);
+  }
+
+  .dr-nav__link:hover .dr-nav__icon,
+  .dr-nav__link.is-active .dr-nav__icon {
+    opacity: 1;
+  }
+
+  .dr-nav__link.is-active {
+    font-weight: 600;
+  }
+
+  /* Controls */
+  .dr-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .dr-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 34px;
+    padding: 0 0.8rem;
+    border-radius: 9px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity 160ms ease;
+  }
+
+  .dr-cv-btn:hover {
+    opacity: 0.9;
+  }
+
+  .dr-cv-btn--full {
+    width: 100%;
+    height: 46px;
+    font-size: 0.9rem;
+    border-radius: 11px;
+  }
+
+  /* Language Segmented Pill (selaras dengan ThemeToggle) */
+  .dr-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 999px;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-lang-track {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    height: 34px;
+    padding: 3px;
+    border-radius: 999px;
+    background-color: var(--color-toggle-track);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: inset 0 1px 2px rgba(14, 23, 38, 0.08);
+    transition: border-color 180ms ease;
+  }
+
+  .dr-lang-btn:hover .dr-lang-track {
+    border-color: var(--color-text-muted);
+  }
+
+  .dr-lang-opt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-icon-inactive);
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .dr-lang-opt.is-active {
+    background-color: var(--color-toggle-thumb);
+    color: var(--color-text-heading);
+    box-shadow: 0 1px 4px rgba(14, 23, 38, 0.16);
+  }
+
+  :global([data-theme='dark']) .dr-lang-opt.is-active {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Mobile Hamburger */
+  .dr-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dr-menu-btn__close {
+    display: none;
+  }
+
+  .dr-menu-btn[aria-expanded='true'] .dr-menu-btn__open {
+    display: none;
+  }
+
+  .dr-menu-btn[aria-expanded='true'] .dr-menu-btn__close {
+    display: block;
+  }
+
+  /* Mobile Drawer */
+  .dr-drawer-backdrop {
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    z-index: 54;
+    background-color: rgba(14, 23, 38, 0.48);
+    backdrop-filter: blur(2px);
+  }
+
+  .dr-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: 55;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: 0.75rem 1rem 1.25rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .dr-drawer__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .dr-drawer__link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 48px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 11px;
+    color: var(--color-text-heading);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+  }
+
+  .dr-drawer__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .dr-drawer__link:hover,
+  .dr-drawer__link.is-active {
+    background-color: var(--color-accent-soft);
+    font-weight: 600;
+  }
+
+  .dr-drawer__link.is-active .dr-drawer__icon {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .dr-drawer__footer {
+    max-width: 520px;
+    margin: 0.85rem auto 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 1120px) {
+    .dr-nav,
+    .dr-controls .dr-cv-btn {
+      display: none;
+    }
+
+    .dr-menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .dr-brand__role {
+      display: none;
+    }
+
+    .dr-header__inner {
+      gap: 0.45rem;
+      width: calc(100% - 1.25rem);
+    }
+
+    .dr-controls {
+      gap: 0.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dr-header,
+    .dr-nav__link,
+    .dr-lang-track,
+    .dr-lang-opt,
+    .dr-drawer__link {
+      transition: none;
+    }
+  }
+</style>
